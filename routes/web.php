@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\CategoryController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -23,4 +24,8 @@ Route::middleware('auth')->group(function () {
 'index'])->name('dashboard');
     Route::post('/logout', [LoginController::class,
 'logout'])->name('logout');
+// Khusus untuk role petugas
+Route::middleware('role:petugas')->group(function () {
+        Route::resource('categories', CategoryController::class)->except(['show']);
+    });
 });
