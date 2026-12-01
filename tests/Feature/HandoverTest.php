@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Book;
 use App\Models\Loan;
+use App\Models\Role;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -12,10 +13,17 @@ class HandoverTest extends TestCase
 {
     use RefreshDatabase;
 
+    private function createUserWithRole(string $roleName): User
+    {
+        $role = Role::firstOrCreate(['name' => $roleName]);
+
+        return User::factory()->create(['role_id' => $role->id]);
+    }
+
     public function test_officer_can_handover_approved_loan_and_decrement_stock(): void
     {
-        $officer = User::factory()->create();
-        $member = User::factory()->create();
+        $officer = $this->createUserWithRole('petugas');
+        $member = $this->createUserWithRole('anggota');
         $book = Book::factory()->create([
             'stock_total'     => 5,
             'stock_available' => 5,
@@ -49,8 +57,8 @@ class HandoverTest extends TestCase
 
     public function test_handover_fails_if_loan_status_is_not_approved(): void
     {
-        $officer = User::factory()->create();
-        $member = User::factory()->create();
+        $officer = $this->createUserWithRole('petugas');
+        $member = $this->createUserWithRole('anggota');
         $book = Book::factory()->create([
             'stock_total'     => 5,
             'stock_available' => 5,
@@ -74,8 +82,8 @@ class HandoverTest extends TestCase
 
     public function test_handover_fails_if_available_stock_is_zero(): void
     {
-        $officer = User::factory()->create();
-        $member = User::factory()->create();
+        $officer = $this->createUserWithRole('petugas');
+        $member = $this->createUserWithRole('anggota');
         $book = Book::factory()->create([
             'stock_total'     => 5,
             'stock_available' => 0,

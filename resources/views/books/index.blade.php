@@ -35,7 +35,7 @@
                 </tr>
             </thead>
             <tbody>
-                @forelse($books as$book)
+                @forelse ($books as $book)
                     <tr>
                         <td><code>{{ $book->code }}</code></td>
                         <td>{{ $book->title }}</td>
