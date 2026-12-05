@@ -221,6 +221,7 @@
         .admin-content-wrapper {
             flex: 1;
             min-width: 0;
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
         }
@@ -228,6 +229,12 @@
         .admin-main {
             flex: 1;
             min-width: 0;
+            width: 100%;
+        }
+
+        .admin-content-wrapper > footer {
+            margin-top: 32px;
+            flex-shrink: 0;
         }
 
         #admin-sidebar-overlay {

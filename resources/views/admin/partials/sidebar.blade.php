@@ -1,113 +1,120 @@
 <aside id="admin-sidebar" class="admin-sidebar">
 
-    <!-- Admin Navigation Links -->
-    <nav aria-label="Menu Admin" class="flex flex-col gap-1 p-gutter-md">
+    <!-- Logo Librabook -->
+    <div class="px-gutter-md py-5 border-b border-white/20">
+        <a href="{{ route('dashboard') }}" class="flex items-center gap-3">
+            <img
+                src="{{ asset('image/logo librabook.jpg') }}"
+                alt="Logo Librabook"
+                class="w-11 h-11 rounded-lg object-contain bg-white"
+            >
+            <div class="flex flex-col">
+                <span class="font-headline text-title-lg font-bold text-white">
+                    Librabook
+                </span>
+                <span class="font-body text-label-sm text-blue-100">
+                    Digital Library
+                </span>
+            </div>
+        </a>
+    </div>
+
+    <!-- Navigation -->
+    <nav aria-label="Menu Navigasi" class="flex flex-col gap-1 p-gutter-md">
 
         <!-- Dashboard -->
         <a href="{{ route('dashboard') }}"
            @if(request()->routeIs('dashboard')) aria-current="page" @endif
-           class="flex items-center gap-gutter-md px-gutter-md py-2 rounded-md font-label text-label-md transition-colors duration-state-change ease-state-change
+           class="flex items-center gap-gutter-md px-gutter-md py-2 rounded-md font-label text-label-md transition-colors
            {{ request()->routeIs('dashboard') ? 'bg-white/20 text-white' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span class="material-symbols-outlined text-title-md">dashboard</span>
             <span>Dashboard</span>
         </a>
 
-        <!-- Katalog Buku -->
-        <a href="{{ route('books.index') }}"
-           @if(request()->routeIs('books.*')) aria-current="page" @endif
-           class="flex items-center gap-gutter-md px-gutter-md py-2 rounded-md font-label text-label-md transition-colors duration-state-change ease-state-change
-           {{ request()->routeIs('books.*') ? 'bg-white/20 text-white' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
-            <span>Katalog Buku</span>
-        </a>
+        @if(auth()->user()->hasRole('petugas'))
 
-        <!-- Kategori Buku -->
-        <a href="{{ route('categories.index') }}"
-           @if(request()->routeIs('categories.*')) aria-current="page" @endif
-           class="flex items-center gap-gutter-md px-gutter-md py-2 rounded-md font-label text-label-md transition-colors duration-state-change ease-state-change
-           {{ request()->routeIs('categories.*') ? 'bg-white/20 text-white' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">category</span>
-            <span>Kategori Buku</span>
-        </a>
+            <!-- MENU PETUGAS -->
 
-        <!-- Rak Buku -->
-        <a href="{{ route('shelves.index') }}"
-        @if(request()->routeIs('shelves.*')) aria-current="page" @endif
-        class="flex items-center gap-gutter-md px-gutter-md py-2 rounded-md font-label text-label-md transition-colors duration-state-change ease-state-change
-        {{ request()->routeIs('shelves.*') ? 'bg-white/20 text-white' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">shelves</span>
-            <span>Rak Buku</span>
-        </a>
+            <a href="{{ route('books.index') }}"
+               @if(request()->routeIs('books.*')) aria-current="page" @endif
+               class="flex items-center gap-gutter-md px-gutter-md py-2 rounded-md font-label text-label-md transition-colors
+               {{ request()->routeIs('books.*') ? 'bg-white/20 text-white' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
+                <span class="material-symbols-outlined text-title-md">menu_book</span>
+                <span>Katalog Buku</span>
+            </a>
 
-        <!-- Data Anggota -->
-        <a href="#"
-           class="flex items-center gap-gutter-md px-gutter-md py-2 rounded-md font-label text-label-md text-blue-100 hover:bg-white/10 hover:text-white transition-colors">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
-            <span>Data Anggota</span>
-        </a>
+            <a href="{{ route('categories.index') }}"
+               @if(request()->routeIs('categories.*')) aria-current="page" @endif
+               class="flex items-center gap-gutter-md px-gutter-md py-2 rounded-md font-label text-label-md transition-colors
+               {{ request()->routeIs('categories.*') ? 'bg-white/20 text-white' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
+                <span class="material-symbols-outlined text-title-md">category</span>
+                <span>Kategori Buku</span>
+            </a>
 
-        <!-- Reservasi Buku -->
-        <a href="#"
-           class="flex items-center justify-between gap-gutter-sm px-gutter-md py-2 rounded-md font-label text-label-md text-blue-100 hover:bg-white/10 hover:text-white transition-colors">
-            <span class="flex items-center gap-gutter-md">
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark_added</span>
-                <span>Reservasi Buku</span>
-            </span>
-            <span class="px-2 py-0.5 rounded-full bg-status-borrowed-bg text-on-status-borrowed font-label text-label-sm tabular-nums">18</span>
-        </a>
+            <a href="{{ route('shelves.index') }}"
+               @if(request()->routeIs('shelves.*')) aria-current="page" @endif
+               class="flex items-center gap-gutter-md px-gutter-md py-2 rounded-md font-label text-label-md transition-colors
+               {{ request()->routeIs('shelves.*') ? 'bg-white/20 text-white' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
+                <span class="material-symbols-outlined text-title-md">shelves</span>
+                <span>Rak Buku</span>
+            </a>
 
-        <!-- Peminjaman -->
-        <a href="#"
-           class="flex items-center gap-gutter-md px-gutter-md py-2 rounded-md font-label text-label-md text-blue-100 hover:bg-white/10 hover:text-white transition-colors">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">library_books</span>
-            <span>Peminjaman</span>
-        </a>
+            <a href="{{ route('loans.index') }}"
+               @if(request()->routeIs('loans.*')) aria-current="page" @endif
+               class="flex items-center gap-gutter-md px-gutter-md py-2 rounded-md font-label text-label-md transition-colors
+               {{ request()->routeIs('loans.*') ? 'bg-white/20 text-white' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
+                <span class="material-symbols-outlined text-title-md">library_books</span>
+                <span>Peminjaman</span>
+            </a>
 
-        <!-- Pengembalian -->
-        <a href="#"
-           class="flex items-center gap-gutter-md px-gutter-md py-2 rounded-md font-label text-label-md text-blue-100 hover:bg-white/10 hover:text-white transition-colors">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">assignment_return</span>
-            <span>Pengembalian</span>
-        </a>
+            <a href="{{ route('handovers.index') }}"
+               @if(request()->routeIs('handovers.*')) aria-current="page" @endif
+               class="flex items-center gap-gutter-md px-gutter-md py-2 rounded-md font-label text-label-md transition-colors
+               {{ request()->routeIs('handovers.*') ? 'bg-white/20 text-white' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
+                <span class="material-symbols-outlined text-title-md">assignment</span>
+                <span>Serah Terima Buku</span>
+            </a>
 
-        <!-- Riwayat Transaksi -->
-        <a href="#"
-           class="flex items-center gap-gutter-md px-gutter-md py-2 rounded-md font-label text-label-md text-blue-100 hover:bg-white/10 hover:text-white transition-colors">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
-            <span>Riwayat Transaksi</span>
-        </a>
+        @elseif(auth()->user()->hasRole('anggota'))
 
-        <!-- Laporan -->
-        <a href="#"
-           class="flex items-center gap-gutter-md px-gutter-md py-2 rounded-md font-label text-label-md text-blue-100 hover:bg-white/10 hover:text-white transition-colors">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">bar_chart</span>
-            <span>Laporan</span>
-        </a>
+            <!-- MENU ANGGOTA -->
 
-        <!-- Notifikasi -->
-        <a href="#"
-           class="flex items-center gap-gutter-md px-gutter-md py-2 rounded-md font-label text-label-md text-blue-100 hover:bg-white/10 hover:text-white transition-colors">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
-            <span>Notifikasi</span>
-        </a>
+            <a href="{{ route('catalog.index') }}"
+               @if(request()->routeIs('catalog.*')) aria-current="page" @endif
+               class="flex items-center gap-gutter-md px-gutter-md py-2 rounded-md font-label text-label-md transition-colors
+               {{ request()->routeIs('catalog.*') ? 'bg-white/20 text-white' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
+                <span class="material-symbols-outlined text-title-md">menu_book</span>
+                <span>Katalog Buku</span>
+            </a>
 
-        <!-- Pengaturan -->
-        <a href="#"
-           class="flex items-center gap-gutter-md px-gutter-md py-2 rounded-md font-label text-label-md text-blue-100 hover:bg-white/10 hover:text-white transition-colors">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
-            <span>Pengaturan</span>
-        </a>
+            <a href="{{ route('loans.index') }}"
+               @if(request()->routeIs('loans.index')) aria-current="page" @endif
+               class="flex items-center gap-gutter-md px-gutter-md py-2 rounded-md font-label text-label-md transition-colors
+               {{ request()->routeIs('loans.index') ? 'bg-white/20 text-white' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
+                <span class="material-symbols-outlined text-title-md">library_books</span>
+                <span>Peminjaman Saya</span>
+            </a>
+
+            <a href="{{ route('loans.create') }}"
+               @if(request()->routeIs('loans.create')) aria-current="page" @endif
+               class="flex items-center gap-gutter-md px-gutter-md py-2 rounded-md font-label text-label-md transition-colors
+               {{ request()->routeIs('loans.create') ? 'bg-white/20 text-white' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
+                <span class="material-symbols-outlined text-title-md">add_circle</span>
+                <span>Ajukan Peminjaman</span>
+            </a>
+
+        @endif
 
     </nav>
 
-    <!-- Bottom Logout -->
+    <!-- Logout -->
     <div class="mt-auto p-gutter-md border-t border-white/20">
         <form action="{{ route('logout') }}" method="POST">
             @csrf
 
             <button type="submit"
                 class="w-full flex items-center gap-gutter-md px-gutter-md py-2.5 rounded-md text-red-200 hover:bg-white/10 hover:text-white font-label text-label-md transition-colors">
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+                <span class="material-symbols-outlined text-title-md">logout</span>
                 <span>Logout</span>
             </button>
         </form>
