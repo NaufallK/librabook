@@ -3,91 +3,93 @@
 namespace App\Http\Controllers;
 
 use App\Models\Shelf;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Illuminate\View\View;
 
 class ShelfController extends Controller
 {
-    // Menampilkan daftar rak
-    public function index(Request $request)
+    public function index(Request $request): View
     {
-        $query = Shelf::query();
+        $search = $request->query('search');
 
-        if ($request->filled('search')) {
-            $search = $request->search;
+        $shelves = Shelf::query()
+            ->when($search, function ($query, $search) {
+                $query->where('code', 'ilike', "%{$search}%")
+                    ->orWhere('location', 'ilike', "%{$search}%");
+            })
+            ->withCount('books')
+            ->latest()
+            ->paginate(10)
+            ->withQueryString();
 
-            $query->where(function ($q) use ($search) {
-                $q->where('code', 'like', "%{$search}%")
-                  ->orWhere('location', 'like', "%{$search}%");
-            });
-        }
-
-        $shelves = $query->latest()->paginate(10)->withQueryString();
-
-        return view('admin.shelves.index', compact('shelves'));
+        return view('shelves.index', compact('shelves', 'search'));
     }
 
-    // Menampilkan form tambah rak
-    public function create()
+    public function create(): View
     {
-        return view('admin.shelves.create');
+        return view('shelves.create');
     }
 
-    // Menyimpan rak baru
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
-        $validated = $request->validate([
-            'code' => 'required|string|max:255|unique:shelves,code',
-            'location' => 'required|string|max:255',
-            'capacity' => 'required|integer|min:1',
-            'status' => 'required|boolean',
+        $data = $request->validate([
+            'code' => ['required', 'string', 'max:50', 'unique:shelves,code'],
+            'location' => ['required', 'string', 'max:255'],
+            'capacity' => ['required', 'integer', 'min:1'],
+            'status' => ['nullable', 'boolean'],
         ]);
 
-        Shelf::create($validated);
+        $data['status'] = $request->boolean('status');
+
+        Shelf::create($data);
 
         return redirect()->route('shelves.index')
             ->with('success', 'Rak berhasil ditambahkan.');
     }
 
-    // Menampilkan detail rak
-    public function show(Shelf $shelf)
+    public function show(Shelf $shelf): View
     {
-        return view('admin.shelves.show', compact('shelf'));
+        $shelf->load('books');
+
+        return view('shelves.show', compact('shelf'));
     }
 
-    // Menampilkan form edit rak
-    public function edit(Shelf $shelf)
+    public function edit(Shelf $shelf): View
     {
-        return view('admin.shelves.edit', compact('shelf'));
+        return view('shelves.edit', compact('shelf'));
     }
 
-    // Memperbarui data rak
-    public function update(Request $request, Shelf $shelf)
+    public function update(Request $request, Shelf $shelf): RedirectResponse
     {
-        $validated = $request->validate([
+        $data = $request->validate([
             'code' => [
                 'required',
                 'string',
-                'max:255',
+                'max:50',
                 Rule::unique('shelves', 'code')->ignore($shelf->id),
             ],
-            'location' => 'required|string|max:255',
-            'capacity' => 'required|integer|min:1',
-            'status' => 'required|boolean',
+            'location' => ['required', 'string', 'max:255'],
+            'capacity' => ['required', 'integer', 'min:1'],
+            'status' => ['nullable', 'boolean'],
         ]);
 
-        $shelf->update($validated);
+        $data['status'] = $request->boolean('status');
+
+        $shelf->update($data);
 
         return redirect()->route('shelves.index')
             ->with('success', 'Data rak berhasil diperbarui.');
     }
 
-    // Menghapus rak
-    public function destroy(Shelf $shelf)
+    public function destroy(Shelf $shelf): RedirectResponse
     {
         if ($shelf->books()->exists()) {
-            return redirect()->route('shelves.index')
-                ->with('error', 'Rak tidak dapat dihapus karena masih digunakan buku.');
+            return back()->with(
+                'error',
+                'Rak tidak dapat dihapus karena masih digunakan oleh buku.'
+            );
         }
 
         $shelf->delete();
