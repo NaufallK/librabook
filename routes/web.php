@@ -9,6 +9,7 @@ use App\Http\Controllers\HandoverController;
 use App\Http\Controllers\ShelfController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\LoanController;
+use App\Http\Controllers\BookTransferController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -40,5 +41,7 @@ Route::middleware('role:anggota')->group(function () {
         Route::resource('shelves', ShelfController::class);
         Route::get('/handovers', [HandoverController::class, 'index'])->name('handovers.index');
         Route::post('/handovers/{loan}', [HandoverController::class, 'store'])->name('handovers.store');
+        Route::get('/book-transfers', [BookTransferController::class, 'index'])->name('book-transfers.index');
+        Route::post('/book-transfers', [BookTransferController::class, 'store'])->name('book-transfers.store');
     });
 });
