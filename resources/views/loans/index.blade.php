@@ -310,27 +310,33 @@
         </div>
 
     @endunless
-
+    
     {{-- Heading Petugas --}}
     @if($isPetugas)
 
         <div class="card border-0 shadow-sm rounded-4 mb-4">
-
             <div class="card-body p-4">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
 
-                <div>
-                    <h5 class="fw-bold mb-1" style="color:#102e68;">
-                        <i class="bi bi-journal-arrow-up me-2"></i>
-                        Daftar Peminjaman
-                    </h5>
+                    <div>
+                        <h5 class="fw-bold mb-1" style="color:#102e68;">
+                            <i class="bi bi-journal-arrow-up me-2"></i>
+                            Daftar Peminjaman
+                        </h5>
 
-                    <p class="text-muted small mb-0">
-                        Informasi transaksi peminjaman buku anggota.
-                    </p>
+                        <p class="text-muted small mb-0">
+                            Informasi transaksi peminjaman buku anggota.
+                        </p>
+                    </div>
+
+                    <a href="{{ route('loans.approvals') }}"
+                    class="btn btn-primary rounded-3 px-4 py-2 fw-semibold">
+                        <i class="bi bi-clipboard-check me-2"></i>
+                        Persetujuan Peminjaman
+                    </a>
+
                 </div>
-
             </div>
-
         </div>
 
     @endif
