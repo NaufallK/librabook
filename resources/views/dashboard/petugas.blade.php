@@ -199,11 +199,22 @@
                 </p>
 
                 <div class="mt-auto">
-                    <a href="{{ route('loans.index') }}"
-                       class="dashboard-link d-inline-flex align-items-center gap-2 text-info">
-                        Lihat Peminjaman
-                        <i class="bi bi-arrow-right"></i>
-                    </a>
+                    <div class="mt-auto d-flex flex-column align-items-start gap-2">
+                        <a href="{{ route('loans.index') }}"
+                        class="dashboard-link d-inline-flex align-items-center gap-2 text-info">
+                            Lihat Peminjaman
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
+
+                        <a href="{{ route('loans.approvals') }}"
+                        class="dashboard-link d-inline-flex align-items-center gap-2"
+                        style="color: #1760B5;">
+                            <i class="bi bi-clipboard-check"></i>
+                            Persetujuan Pengajuan
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
+
+                    </div>
                 </div>
             </div>
         </div>
