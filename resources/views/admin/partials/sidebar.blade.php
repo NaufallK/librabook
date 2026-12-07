@@ -1,123 +1,213 @@
+@php
+    $isPetugas = auth()->user()->hasRole('petugas');
+@endphp
+
 <aside id="admin-sidebar" class="admin-sidebar">
 
-    <!-- Logo Librabook -->
-    <div class="px-gutter-md py-5 border-b border-white/20">
-        <a href="{{ route('dashboard') }}" class="flex items-center gap-3">
-            <img
-                src="{{ asset('image/logo librabook.jpg') }}"
-                alt="Logo Librabook"
-                class="w-11 h-11 rounded-lg object-contain bg-white"
-            >
-            <div class="flex flex-col">
-                <span class="font-headline text-title-lg font-bold text-white">
-                    Librabook
-                </span>
-                <span class="font-body text-label-sm text-blue-100">
-                    Digital Library
-                </span>
+    {{-- Logo --}}
+    <div class="sidebar-brand p-4 border-bottom border-light border-opacity-25">
+        <a href="{{ route('dashboard') }}"
+           class="d-flex align-items-center gap-3 text-decoration-none text-white">
+
+            <div class="sidebar-logo">
+                <i class="bi bi-book-half"></i>
+            </div>
+
+            <div class="sidebar-label">
+                <h5 class="fw-bold mb-0">LibraBook</h5>
+                <small class="text-white-50">
+                    {{ $isPetugas ? 'Admin Panel' : 'Member Area' }}
+                </small>
             </div>
         </a>
     </div>
 
-    <!-- Navigation -->
-    <nav aria-label="Menu Navigasi" class="flex flex-col gap-1 p-gutter-md">
+    {{-- Tombol collapse desktop --}}
+    <div class="d-none d-lg-flex justify-content-start px-3 pt-3">
+        <button type="button"
+                class="btn sidebar-toggle-btn"
+                onclick="toggleDesktopSidebar()"
+                title="Perkecil atau perbesar sidebar">
+            <i class="bi bi-list"></i>
+        </button>
+    </div>
 
-        <!-- Dashboard -->
+    {{-- Navigasi --}}
+    <nav class="nav flex-column p-3 gap-1"
+         aria-label="Menu Navigasi">
+
+        {{-- Dashboard: tersedia untuk semua role --}}
         <a href="{{ route('dashboard') }}"
-           @if(request()->routeIs('dashboard')) aria-current="page" @endif
-           class="flex items-center gap-gutter-md px-gutter-md py-2 rounded-md font-label text-label-md transition-colors
-           {{ request()->routeIs('dashboard') ? 'bg-white/20 text-white' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
-            <span class="material-symbols-outlined text-title-md">dashboard</span>
-            <span>Dashboard</span>
+           class="nav-link admin-nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}"
+           title="Dashboard">
+
+            <i class="bi bi-grid-1x2-fill"></i>
+            <span class="sidebar-label">Dashboard</span>
         </a>
 
-        @if(auth()->user()->hasRole('petugas'))
+        @if($isPetugas)
 
-            <!-- MENU PETUGAS -->
+            {{-- MENU PETUGAS --}}
 
             <a href="{{ route('books.index') }}"
-               @if(request()->routeIs('books.*')) aria-current="page" @endif
-               class="flex items-center gap-gutter-md px-gutter-md py-2 rounded-md font-label text-label-md transition-colors
-               {{ request()->routeIs('books.*') ? 'bg-white/20 text-white' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
-                <span class="material-symbols-outlined text-title-md">menu_book</span>
-                <span>Katalog Buku</span>
+               class="nav-link admin-nav-link {{ request()->routeIs('books.*') ? 'active' : '' }}"
+               title="Katalog Buku">
+
+                <i class="bi bi-book-half"></i>
+                <span class="sidebar-label">Katalog Buku</span>
             </a>
 
             <a href="{{ route('categories.index') }}"
-               @if(request()->routeIs('categories.*')) aria-current="page" @endif
-               class="flex items-center gap-gutter-md px-gutter-md py-2 rounded-md font-label text-label-md transition-colors
-               {{ request()->routeIs('categories.*') ? 'bg-white/20 text-white' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
-                <span class="material-symbols-outlined text-title-md">category</span>
-                <span>Kategori Buku</span>
+               class="nav-link admin-nav-link {{ request()->routeIs('categories.*') ? 'active' : '' }}"
+               title="Kategori Buku">
+
+                <i class="bi bi-tags-fill"></i>
+                <span class="sidebar-label">Kategori Buku</span>
             </a>
 
             <a href="{{ route('shelves.index') }}"
-               @if(request()->routeIs('shelves.*')) aria-current="page" @endif
-               class="flex items-center gap-gutter-md px-gutter-md py-2 rounded-md font-label text-label-md transition-colors
-               {{ request()->routeIs('shelves.*') ? 'bg-white/20 text-white' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
-                <span class="material-symbols-outlined text-title-md">shelves</span>
-                <span>Rak Buku</span>
+               class="nav-link admin-nav-link {{ request()->routeIs('shelves.*') ? 'active' : '' }}"
+               title="Rak Buku">
+
+                <i class="bi bi-bookshelf"></i>
+                <span class="sidebar-label">Rak Buku</span>
             </a>
 
             <a href="{{ route('loans.index') }}"
-               @if(request()->routeIs('loans.*')) aria-current="page" @endif
-               class="flex items-center gap-gutter-md px-gutter-md py-2 rounded-md font-label text-label-md transition-colors
-               {{ request()->routeIs('loans.*') ? 'bg-white/20 text-white' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
-                <span class="material-symbols-outlined text-title-md">library_books</span>
-                <span>Peminjaman</span>
+               class="nav-link admin-nav-link {{ request()->routeIs('loans.*') ? 'active' : '' }}"
+               title="Peminjaman">
+
+                <i class="bi bi-journal-arrow-up"></i>
+                <span class="sidebar-label">Peminjaman</span>
             </a>
 
             <a href="{{ route('handovers.index') }}"
-               @if(request()->routeIs('handovers.*')) aria-current="page" @endif
-               class="flex items-center gap-gutter-md px-gutter-md py-2 rounded-md font-label text-label-md transition-colors
-               {{ request()->routeIs('handovers.*') ? 'bg-white/20 text-white' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
-                <span class="material-symbols-outlined text-title-md">assignment</span>
-                <span>Serah Terima Buku</span>
+               class="nav-link admin-nav-link {{ request()->routeIs('handovers.*') ? 'active' : '' }}"
+               title="Serah Terima Buku">
+
+                <i class="bi bi-journal-arrow-down"></i>
+                <span class="sidebar-label">Serah Terima Buku</span>
             </a>
 
-        @elseif(auth()->user()->hasRole('anggota'))
+        @else
 
-            <!-- MENU ANGGOTA -->
-
-            <a href="{{ route('catalog.index') }}"
-               @if(request()->routeIs('catalog.*')) aria-current="page" @endif
-               class="flex items-center gap-gutter-md px-gutter-md py-2 rounded-md font-label text-label-md transition-colors
-               {{ request()->routeIs('catalog.*') ? 'bg-white/20 text-white' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
-                <span class="material-symbols-outlined text-title-md">menu_book</span>
-                <span>Katalog Buku</span>
-            </a>
+            {{-- MENU ANGGOTA --}}
 
             <a href="{{ route('loans.index') }}"
-               @if(request()->routeIs('loans.index')) aria-current="page" @endif
-               class="flex items-center gap-gutter-md px-gutter-md py-2 rounded-md font-label text-label-md transition-colors
-               {{ request()->routeIs('loans.index') ? 'bg-white/20 text-white' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
-                <span class="material-symbols-outlined text-title-md">library_books</span>
-                <span>Peminjaman Saya</span>
+               class="nav-link admin-nav-link {{ request()->routeIs('loans.index') ? 'active' : '' }}"
+               title="Peminjaman Saya">
+
+                <i class="bi bi-journal-text"></i>
+                <span class="sidebar-label">Peminjaman Saya</span>
             </a>
 
             <a href="{{ route('loans.create') }}"
-               @if(request()->routeIs('loans.create')) aria-current="page" @endif
-               class="flex items-center gap-gutter-md px-gutter-md py-2 rounded-md font-label text-label-md transition-colors
-               {{ request()->routeIs('loans.create') ? 'bg-white/20 text-white' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
-                <span class="material-symbols-outlined text-title-md">add_circle</span>
-                <span>Ajukan Peminjaman</span>
+               class="nav-link admin-nav-link {{ request()->routeIs('loans.create') ? 'active' : '' }}"
+               title="Ajukan Peminjaman">
+
+                <i class="bi bi-plus-circle"></i>
+                <span class="sidebar-label">Ajukan Peminjaman</span>
             </a>
 
         @endif
 
     </nav>
 
-    <!-- Logout -->
-    <div class="mt-auto p-gutter-md border-t border-white/20">
-        <form action="{{ route('logout') }}" method="POST">
-            @csrf
-
-            <button type="submit"
-                class="w-full flex items-center gap-gutter-md px-gutter-md py-2.5 rounded-md text-red-200 hover:bg-white/10 hover:text-white font-label text-label-md transition-colors">
-                <span class="material-symbols-outlined text-title-md">logout</span>
-                <span>Logout</span>
-            </button>
-        </form>
-    </div>
-
 </aside>
+
+<style>
+    .admin-sidebar {
+        color: white;
+        transition: width .25s ease, min-width .25s ease;
+    }
+
+    .sidebar-logo {
+        width: 45px;
+        height: 45px;
+        min-width: 45px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        background: rgba(255,255,255,.15);
+        font-size: 24px;
+    }
+
+    .admin-nav-link {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 12px 14px;
+        color: #dbeafe;
+        font-size: 14px;
+        font-weight: 500;
+        border-radius: 8px;
+        white-space: nowrap;
+        transition: all .2s ease;
+    }
+
+    .admin-nav-link i {
+        font-size: 19px;
+        min-width: 22px;
+        text-align: center;
+    }
+
+    .admin-nav-link:hover {
+        color: white;
+        background: rgba(255,255,255,.10);
+    }
+
+    .admin-nav-link.active {
+        color: white;
+        background: rgba(255,255,255,.20);
+        font-weight: 600;
+    }
+
+    /* Tombol hamburger */
+    .sidebar-toggle-btn {
+        color: #dbeafe;
+        border: 1px solid rgba(255,255,255,.2);
+        padding: 5px 10px;
+        font-size: 21px;
+        line-height: 1;
+        background: transparent;
+    }
+
+    .sidebar-toggle-btn:hover {
+        background: rgba(255,255,255,.15);
+        color: white;
+    }
+
+    /* Sidebar desktop diperkecil */
+    @media (min-width: 992px) {
+        .admin-layout.sidebar-collapsed .admin-sidebar {
+            width: 82px;
+            min-width: 82px;
+        }
+
+        .admin-layout.sidebar-collapsed .sidebar-brand {
+            padding: 16px 18px !important;
+        }
+
+        .admin-layout.sidebar-collapsed .sidebar-brand > a {
+            justify-content: center;
+        }
+
+        .admin-layout.sidebar-collapsed .sidebar-label {
+            display: none !important;
+        }
+
+        .admin-layout.sidebar-collapsed .admin-nav-link {
+            justify-content: center;
+            padding: 12px 8px;
+        }
+    }
+
+    /* Mobile */
+    @media (max-width: 991.98px) {
+        .admin-sidebar {
+            width: 280px;
+            min-width: 280px;
+        }
+    }
+</style>

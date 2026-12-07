@@ -1,268 +1,268 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daftar — LIBRABOOK</title>
+@extends('layouts.app')
 
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+@section('title', 'Register - LibraBook')
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+@section('content')
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        navy: '#102E68',
-                        royal: '#1760B5',
-                        accent: '#4B91E3',
-                        ice: '#F3F7FC',
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        heading: ['Poppins', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-</head>
+<style>
+    .register-wrapper {
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 30px 15px;
+    }
 
-<body class="min-h-screen bg-ice font-sans text-slate-800">
+    .register-card {
+        width: 100%;
+        max-width: 480px;
+        border: 1px solid #E8EDF5;
+        border-radius: 20px;
+        overflow: hidden;
+    }
 
-<div class="min-h-screen grid lg:grid-cols-2">
+    .register-header {
+        background: linear-gradient(135deg, #102E68, #1760B5);
+        padding: 30px;
+        text-align: center;
+        color: white;
+    }
 
-    <!-- LEFT PANEL -->
-    <section class="relative hidden lg:flex flex-col justify-between overflow-hidden bg-navy p-12 text-white">
+    .register-icon {
+        width: 62px;
+        height: 62px;
+        border-radius: 18px;
+        background: rgba(255,255,255,.15);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 14px;
+    }
 
-        <a href="{{ route('home') }}" class="inline-flex items-center gap-3">
-            <img src="{{ asset('image/logo librabook.jpg') }}"
-                 alt="Logo LIBRABOOK"
-                 class="h-12 w-12 object-contain">
+    .register-input {
+        border-radius: 10px;
+        padding: 11px 13px;
+        border-color: #DEE5EF;
+    }
 
-            <span class="font-heading text-3xl font-bold tracking-wide">
-                LIBRABOOK
-            </span>
-        </a>
+    .register-input:focus {
+        border-color: #1760B5;
+        box-shadow: 0 0 0 .2rem rgba(23,96,181,.12);
+    }
 
-        <div class="relative z-10 max-w-lg">
+    .register-button {
+        background: #1760B5;
+        border: none;
+        border-radius: 10px;
+        padding: 12px;
+        font-weight: 600;
+    }
 
-            <span class="mb-5 inline-block rounded-full bg-white/10 px-4 py-2 text-sm">
-                Digital Library Platform
-            </span>
+    .register-button:hover {
+        background: #102E68;
+    }
+</style>
 
-            <h1 class="mb-6 font-heading text-5xl font-bold leading-tight">
-                Mulai Perjalanan Literasimu!
-            </h1>
+<div class="register-wrapper">
+    <div class="card register-card shadow-sm">
 
-            <p class="text-lg leading-relaxed text-blue-100">
-                Bergabunglah dengan LIBRABOOK dan jelajahi
-                berbagai koleksi buku untuk memperluas
-                wawasan serta pengetahuanmu.
+        {{-- Header --}}
+        <div class="register-header">
+            <div class="register-icon">
+                <i class="bi bi-person-plus-fill" style="font-size: 2rem;"></i>
+            </div>
+
+            <h3 class="fw-bold mb-1">LibraBook</h3>
+            <p class="small mb-0" style="opacity: .85;">
+                Bergabung Menjadi Anggota Perpustakaan
             </p>
+        </div>
 
-            <div class="mt-10 rounded-2xl border border-white/10 bg-white/10 p-6">
-                <div class="text-5xl">📚</div>
+        {{-- Form --}}
+        <div class="card-body p-4 p-md-5">
 
-                <p class="mt-4 font-heading text-xl font-semibold">
-                    Temukan Dunia dalam Setiap Halaman
-                </p>
-
-                <p class="mt-2 text-sm text-blue-100">
-                    Daftar sekarang dan mulai perjalanan membaca.
+            <div class="text-center mb-4">
+                <h4 class="fw-bold mb-2" style="color: #102E68;">
+                    Buat Akun Baru
+                </h4>
+                <p class="text-muted small mb-0">
+                    Lengkapi informasi berikut untuk mendaftar.
                 </p>
             </div>
 
-        </div>
+            @if($errors->any())
+                <div class="alert alert-danger rounded-3 small">
+                    <i class="bi bi-exclamation-triangle me-2"></i>
+                    Terdapat kesalahan pada data pendaftaran.
+                </div>
+            @endif
 
-        <p class="text-sm text-blue-200">
-            © {{ date('Y') }} LIBRABOOK. All rights reserved.
-        </p>
+            <form action="{{ route('register') }}" method="POST">
+                @csrf
 
-        <div class="absolute -bottom-32 -right-20 h-96 w-96 rounded-full bg-blue-400/10 blur-3xl"></div>
-        <div class="absolute -top-32 -left-20 h-80 w-80 rounded-full bg-blue-300/10 blur-3xl"></div>
+                {{-- Nama --}}
+                <div class="mb-3">
+                    <label for="name" class="form-label fw-semibold small">
+                        Nama Lengkap
+                    </label>
 
-    </section>
+                    <div class="input-group">
+                        <span class="input-group-text bg-white"
+                              style="border-color: #DEE5EF; border-radius: 10px 0 0 10px;">
+                            <i class="bi bi-person text-muted"></i>
+                        </span>
 
-    <!-- RIGHT PANEL -->
-    <main class="flex min-h-screen items-center justify-center px-6 py-12 sm:px-12">
+                        <input type="text"
+                               name="name"
+                               id="name"
+                               class="form-control register-input @error('name') is-invalid @enderror"
+                               value="{{ old('name') }}"
+                               placeholder="Masukkan nama lengkap"
+                               autocomplete="name"
+                               required>
+                    </div>
 
-        <div class="w-full max-w-md">
-
-            <!-- MOBILE LOGO -->
-            <a href="{{ route('home') }}"
-               class="mb-8 flex items-center justify-center gap-3 lg:hidden">
-
-                <img src="{{ asset('image/logo librabook.jpg') }}"
-                     alt="Logo LIBRABOOK"
-                     class="h-12 w-12 object-contain">
-
-                <span class="font-heading text-2xl font-bold text-navy">
-                    LIBRABOOK
-                </span>
-            </a>
-
-            <!-- REGISTER CARD -->
-            <div class="rounded-2xl border border-slate-200 bg-white p-8 shadow-xl shadow-slate-200/50 sm:p-10">
-
-                <div class="mb-8">
-                    <h2 class="font-heading text-3xl font-bold text-navy">
-                        Buat Akun
-                    </h2>
-
-                    <p class="mt-2 text-sm leading-relaxed text-slate-500">
-                        Lengkapi informasi berikut untuk membuat akun LIBRABOOK.
-                    </p>
+                    @error('name')
+                        <div class="text-danger small mt-1">{{ $message }}</div>
+                    @enderror
                 </div>
 
-                <!-- ERROR MESSAGE -->
-                @if ($errors->any())
-                    <div class="mb-6 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
-                        @foreach ($errors->all() as $error)
-                            <p>{{ $error }}</p>
-                        @endforeach
-                    </div>
-                @endif
+                {{-- Email --}}
+                <div class="mb-3">
+                    <label for="email" class="form-label fw-semibold small">
+                        Alamat Email
+                    </label>
 
-                <form action="{{ route('register') }}" method="POST" class="space-y-5">
-                    @csrf
+                    <div class="input-group">
+                        <span class="input-group-text bg-white"
+                              style="border-color: #DEE5EF; border-radius: 10px 0 0 10px;">
+                            <i class="bi bi-envelope text-muted"></i>
+                        </span>
 
-                    <!-- NAME -->
-                    <div>
-                        <label for="name" class="mb-2 block text-sm font-semibold text-slate-700">
-                            Nama Lengkap
-                        </label>
-
-                        <input
-                            type="text"
-                            id="name"
-                            name="name"
-                            value="{{ old('name') }}"
-                            placeholder="Masukkan nama lengkap"
-                            autocomplete="name"
-                            required
-                            class="w-full rounded-xl border border-slate-300 px-4 py-3.5 text-sm outline-none transition focus:border-royal focus:ring-2 focus:ring-royal/20"
-                        >
+                        <input type="email"
+                               name="email"
+                               id="email"
+                               class="form-control register-input @error('email') is-invalid @enderror"
+                               value="{{ old('email') }}"
+                               placeholder="nama@email.com"
+                               autocomplete="email"
+                               required>
                     </div>
 
-                    <!-- EMAIL -->
-                    <div>
-                        <label for="email" class="mb-2 block text-sm font-semibold text-slate-700">
-                            Email
-                        </label>
+                    @error('email')
+                        <div class="text-danger small mt-1">{{ $message }}</div>
+                    @enderror
+                </div>
 
-                        <input
-                            type="email"
-                            id="email"
-                            name="email"
-                            value="{{ old('email') }}"
-                            placeholder="nama@email.com"
-                            autocomplete="email"
-                            required
-                            class="w-full rounded-xl border border-slate-300 px-4 py-3.5 text-sm outline-none transition focus:border-royal focus:ring-2 focus:ring-royal/20"
-                        >
-                    </div>
+                {{-- Password --}}
+                <div class="mb-3">
+                    <label for="password" class="form-label fw-semibold small">
+                        Password
+                    </label>
 
-                    <!-- PASSWORD -->
-                    <div>
-                        <label for="password" class="mb-2 block text-sm font-semibold text-slate-700">
-                            Password
-                        </label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-white"
+                              style="border-color: #DEE5EF; border-radius: 10px 0 0 10px;">
+                            <i class="bi bi-lock text-muted"></i>
+                        </span>
 
-                        <div class="relative">
-                            <input
-                                type="password"
-                                id="password"
-                                name="password"
-                                placeholder="Buat password"
-                                autocomplete="new-password"
-                                required
-                                class="w-full rounded-xl border border-slate-300 px-4 py-3.5 pr-16 text-sm outline-none transition focus:border-royal focus:ring-2 focus:ring-royal/20"
-                            >
+                        <input type="password"
+                               name="password"
+                               id="password"
+                               class="form-control register-input @error('password') is-invalid @enderror"
+                               placeholder="Buat password"
+                               autocomplete="new-password"
+                               required>
 
-                            <button
+                        <button class="btn btn-outline-secondary"
                                 type="button"
-                                onclick="togglePassword('password', this)"
-                                class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-royal hover:text-navy"
-                            >
-                                Lihat
-                            </button>
-                        </div>
+                                id="togglePassword"
+                                style="border-radius: 0 10px 10px 0;">
+                            <i class="bi bi-eye" id="passwordIcon"></i>
+                        </button>
                     </div>
 
-                    <!-- CONFIRM PASSWORD -->
-                    <div>
-                        <label for="password_confirmation" class="mb-2 block text-sm font-semibold text-slate-700">
-                            Konfirmasi Password
-                        </label>
+                    @error('password')
+                        <div class="text-danger small mt-1">{{ $message }}</div>
+                    @enderror
+                </div>
 
-                        <div class="relative">
-                            <input
-                                type="password"
-                                id="password_confirmation"
-                                name="password_confirmation"
-                                placeholder="Ulangi password"
-                                autocomplete="new-password"
-                                required
-                                class="w-full rounded-xl border border-slate-300 px-4 py-3.5 pr-16 text-sm outline-none transition focus:border-royal focus:ring-2 focus:ring-royal/20"
-                            >
+                {{-- Konfirmasi Password --}}
+                <div class="mb-4">
+                    <label for="password_confirmation"
+                           class="form-label fw-semibold small">
+                        Konfirmasi Password
+                    </label>
 
-                            <button
+                    <div class="input-group">
+                        <span class="input-group-text bg-white"
+                              style="border-color: #DEE5EF; border-radius: 10px 0 0 10px;">
+                            <i class="bi bi-shield-lock text-muted"></i>
+                        </span>
+
+                        <input type="password"
+                               name="password_confirmation"
+                               id="password_confirmation"
+                               class="form-control register-input"
+                               placeholder="Ulangi password"
+                               autocomplete="new-password"
+                               required>
+
+                        <button class="btn btn-outline-secondary"
                                 type="button"
-                                onclick="togglePassword('password_confirmation', this)"
-                                class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-royal hover:text-navy"
-                            >
-                                Lihat
-                            </button>
-                        </div>
+                                id="toggleConfirmation"
+                                style="border-radius: 0 10px 10px 0;">
+                            <i class="bi bi-eye" id="confirmationIcon"></i>
+                        </button>
                     </div>
+                </div>
 
-                    <!-- SUBMIT -->
-                    <button
-                        type="submit"
-                        class="w-full rounded-xl bg-royal py-3.5 font-semibold text-white shadow-lg shadow-royal/20 transition hover:bg-navy focus:outline-none focus:ring-4 focus:ring-royal/20"
-                    >
-                        Daftar Sekarang
-                    </button>
+                {{-- Submit --}}
+                <button type="submit"
+                        class="btn btn-primary register-button w-100 text-white">
+                    <i class="bi bi-person-check me-2"></i>
+                    Daftar Sebagai Anggota
+                </button>
+            </form>
 
-                </form>
-
-                <!-- LOGIN LINK -->
-                <div class="mt-8 text-center text-sm text-slate-500">
+            <div class="text-center mt-4">
+                <p class="text-muted small mb-0">
                     Sudah memiliki akun?
-
                     <a href="{{ route('login') }}"
-                       class="font-semibold text-royal hover:text-navy">
-                        Masuk Sekarang
+                       class="fw-semibold text-decoration-none"
+                       style="color: #1760B5;">
+                        Masuk di sini
                     </a>
-                </div>
-
+                </p>
             </div>
 
-            <p class="mt-8 text-center text-xs text-slate-400">
-                © {{ date('Y') }} LIBRABOOK
-            </p>
-
         </div>
-
-    </main>
-
+    </div>
 </div>
 
 <script>
-    function togglePassword(id, button) {
-        const password = document.getElementById(id);
+    function setupPasswordToggle(buttonId, inputId, iconId) {
+        document.getElementById(buttonId).addEventListener('click', function () {
+            const input = document.getElementById(inputId);
+            const icon = document.getElementById(iconId);
 
-        if (password.type === 'password') {
-            password.type = 'text';
-            button.textContent = 'Sembunyi';
-        } else {
-            password.type = 'password';
-            button.textContent = 'Lihat';
-        }
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.replace('bi-eye', 'bi-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.replace('bi-eye-slash', 'bi-eye');
+            }
+        });
     }
+
+    setupPasswordToggle('togglePassword', 'password', 'passwordIcon');
+
+    setupPasswordToggle(
+        'toggleConfirmation',
+        'password_confirmation',
+        'confirmationIcon'
+    );
 </script>
 
-</body>
-</html>
+@endsection

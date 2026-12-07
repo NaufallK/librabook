@@ -1,232 +1,452 @@
 @extends('layouts.admin')
 
 @section('title', 'Ajukan Peminjaman - LibraBook')
-@section('breadcrumb', 'Peminjaman')
+
+@section('breadcrumb', 'Ajukan Peminjaman')
 @section('page-title', 'Ajukan Peminjaman')
-@section('page-description', 'Lengkapi formulir untuk mengajukan peminjaman buku.')
+@section('page-description', 'Pilih buku dan lengkapi informasi pengajuan peminjaman.')
 
 @section('content')
-<div class="mx-auto max-w-5xl space-y-6">
 
-    {{-- Header Informasi --}}
-    <div class="overflow-hidden rounded-2xl bg-gradient-to-r from-[#102E68] to-[#1760B5] p-6 text-white shadow-lg sm:p-8">
-        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-                <span class="inline-flex items-center rounded-full bg-white/15 px-3 py-1 text-xs font-medium text-blue-100">
-                    Layanan Anggota
-                </span>
-                <h2 class="mt-3 text-2xl font-bold">Formulir Peminjaman Buku</h2>
-                <p class="mt-2 max-w-xl text-sm leading-relaxed text-blue-100">
-                    Pilih buku yang ingin kamu pinjam, tentukan tanggal pengembalian, lalu kirim pengajuan.
-                </p>
-            </div>
-            <div class="hidden h-16 w-16 items-center justify-center rounded-2xl bg-white/15 sm:flex">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-9 w-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5S19.832 5.477 21 6.253v13C19.832 18.477 18.246 18 16.5 18s-3.332.477-4.5 1.253"/>
-                </svg>
-            </div>
+<style>
+    .loan-page {
+        color: #263445;
+        padding-bottom: 30px;
+    }
+
+    .loan-heading {
+        color: #102E68;
+    }
+
+    .loan-card {
+        background: #fff;
+        border: 1px solid #E8EDF5;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px rgba(16, 46, 104, 0.05);
+    }
+
+    .loan-icon {
+        width: 44px;
+        height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        background: #EAF2FF;
+        color: #1760B5;
+        flex-shrink: 0;
+    }
+
+    .book-option {
+        border: 1px solid #E5EAF2;
+        border-radius: 12px;
+        padding: 16px;
+        transition: all .2s ease;
+    }
+
+    .book-option:hover {
+        border-color: #A9C8F2;
+        background: #F8FBFF;
+    }
+
+    .book-option:has(.form-check-input:checked) {
+        border-color: #1760B5;
+        background: #F3F7FC;
+    }
+
+    .form-control,
+    .form-select {
+        border-color: #DCE3ED;
+        padding: 10px 12px;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: #1760B5;
+        box-shadow: 0 0 0 .2rem rgba(23, 96, 181, .12);
+    }
+
+    .btn-loan-primary {
+        background: #1760B5;
+        border: 1px solid #1760B5;
+        color: white;
+        padding: 12px 18px;
+        font-size: 13px;
+        font-weight: 700;
+        transition: all .2s ease;
+        box-shadow: 0 4px 10px rgba(23, 96, 181, .15);
+    }
+
+    .btn-loan-primary:hover {
+        background: #102E68;
+        border-color: #102E68;
+        color: white;
+        transform: translateY(-1px);
+        box-shadow: 0 6px 14px rgba(16, 46, 104, .2);
+    }
+
+    .loan-info {
+        background: #F3F7FC;
+        border: 1px solid #E5EAF2;
+        border-radius: 12px;
+    }
+
+    .loan-section-title {
+        font-size: 16px;
+        font-weight: 750;
+        color: #102E68;
+    }
+
+    @media(max-width: 576px) {
+        .loan-card .card-body {
+            padding: 20px !important;
+        }
+
+        .book-option {
+            padding: 13px;
+        }
+    }
+</style>
+
+<div class="loan-page">
+
+    {{-- Header halaman --}}
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+
+        <div>
+            <h4 class="fw-bold loan-heading mb-1">
+                <i class="bi bi-journal-plus me-2"></i>
+                Form Pengajuan Peminjaman
+            </h4>
+
+            <p class="text-muted small mb-0">
+                Pilih buku yang ingin dipinjam dan lengkapi informasi pengajuan.
+            </p>
         </div>
+
+        <a href="{{ route('loans.index') }}"
+           class="btn btn-outline-secondary rounded-3 px-3">
+            <i class="bi bi-arrow-left me-2"></i>
+            Kembali
+        </a>
+
     </div>
 
-    {{-- Notifikasi Error --}}
+    {{-- Pesan error session --}}
     @if(session('error'))
-        <div class="flex gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
-            <span class="font-bold">!</span>
-            <p>{{ session('error') }}</p>
+        <div class="alert alert-danger alert-dismissible fade show border-0 shadow-sm rounded-3 mb-4"
+             role="alert">
+
+            <i class="bi bi-exclamation-circle-fill me-2"></i>
+            {{ session('error') }}
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"></button>
         </div>
     @endif
 
+    {{-- Pesan validasi --}}
     @if($errors->any())
-        <div class="rounded-xl border border-red-200 bg-red-50 p-5">
-            <p class="font-semibold text-red-700">Periksa kembali pengajuan kamu:</p>
-            <ul class="mt-2 list-inside list-disc space-y-1 text-sm text-red-600">
+        <div class="alert alert-danger border-0 shadow-sm rounded-3 mb-4">
+
+            <div class="fw-semibold mb-2">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                Pengajuan belum dapat diproses
+            </div>
+
+            <ul class="mb-0 ps-4 small">
                 @foreach($errors->all() as $error)
                     <li>{{ $error }}</li>
                 @endforeach
             </ul>
+
         </div>
     @endif
 
-    <form action="{{ route('loans.store') }}" method="POST" class="space-y-6">
+    <form action="{{ route('loans.store') }}" method="POST">
         @csrf
 
-        {{-- Bagian 1: Tanggal --}}
-        <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-            <div class="flex items-center gap-4 border-b border-slate-100 px-6 py-5">
-                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 font-bold text-[#1760B5]">
-                    01
-                </div>
-                <div>
-                    <h3 class="font-bold text-slate-800">Informasi Peminjaman</h3>
-                    <p class="mt-1 text-xs text-slate-500">Tentukan tanggal pengembalian buku.</p>
-                </div>
-            </div>
+        <div class="row g-4">
 
-            <div class="p-6">
-                <label for="due_date" class="mb-2 block text-sm font-semibold text-slate-700">
-                    Tanggal Jatuh Tempo <span class="text-red-500">*</span>
-                </label>
+            {{-- Kolom utama --}}
+            <div class="col-lg-8">
 
-                <input
-                    type="date"
-                    name="due_date"
-                    id="due_date"
-                    value="{{ old('due_date') }}"
-                    min="{{ now()->addDay()->toDateString() }}"
-                    required
-                    class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-[#1760B5] focus:ring-4 focus:ring-blue-100 @error('due_date') border-red-500 @enderror"
-                >
+                {{-- Pilih buku --}}
+                <div class="card loan-card mb-4 overflow-hidden">
 
-                <p class="mt-2 text-xs text-slate-400">
-                    Pilih tanggal pengembalian sesuai ketentuan perpustakaan.
-                </p>
+                    <div class="card-body p-4">
 
-                @error('due_date')
-                    <p class="mt-2 text-xs text-red-600">{{ $message }}</p>
-                @enderror
-            </div>
-        </section>
+                        <div class="d-flex align-items-center gap-3 mb-4">
 
-        {{-- Bagian 2: Pilihan Buku --}}
-        <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-            <div class="flex items-center gap-4 border-b border-slate-100 px-6 py-5">
-                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 font-bold text-[#1760B5]">
-                    02
-                </div>
-                <div>
-                    <h3 class="font-bold text-slate-800">Pilih Buku</h3>
-                    <p class="mt-1 text-xs text-slate-500">Pilih buku dan masukkan jumlah yang ingin dipinjam.</p>
-                </div>
-            </div>
-
-            <div class="p-6">
-                @forelse($books as $book)
-                    <div class="mb-3 rounded-xl border border-slate-200 p-4 transition duration-200 hover:border-blue-300 hover:bg-blue-50/30">
-                        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-
-                            <div class="flex items-start gap-3">
-                                <input
-                                    type="checkbox"
-                                    name="books[]"
-                                    id="book-{{ $book->id }}"
-                                    value="{{ $book->id }}"
-                                    @checked(in_array($book->id, old('books', [])))
-                                    class="mt-1 h-4 w-4 rounded border-slate-300 text-[#1760B5] focus:ring-[#1760B5]"
-                                >
-
-                                <label for="book-{{ $book->id }}" class="cursor-pointer">
-                                    <span class="block font-semibold text-slate-800">
-                                        {{ $book->title }}
-                                    </span>
-                                    <span class="mt-2 inline-flex items-center gap-1.5 rounded-full bg-green-50 px-2.5 py-1 text-xs font-medium text-green-700">
-                                        <span class="h-1.5 w-1.5 rounded-full bg-green-500"></span>
-                                        Stok tersedia: {{ $book->stock_available }}
-                                    </span>
-                                </label>
+                            <div class="loan-icon">
+                                <i class="bi bi-book-half fs-5"></i>
                             </div>
 
-                            <div class="flex items-center gap-3 sm:ml-4">
-                                <label for="quantity-{{ $book->id }}" class="text-sm font-medium text-slate-600">
-                                    Jumlah
-                                </label>
+                            <div>
+                                <h5 class="loan-section-title mb-1">
+                                    Pilih Buku
+                                </h5>
 
-                                <input
-                                    type="number"
-                                    name="quantities[{{ $book->id }}]"
-                                    id="quantity-{{ $book->id }}"
-                                    value="{{ old('quantities.' . $book->id, 1) }}"
-                                    min="1"
-                                    max="{{ $book->stock_available }}"
-                                    class="w-24 rounded-lg border border-slate-300 px-3 py-2 text-center text-sm outline-none transition focus:border-[#1760B5] focus:ring-2 focus:ring-blue-100"
-                                >
+                                <p class="text-muted small mb-0">
+                                    Pilih satu atau beberapa buku yang ingin dipinjam.
+                                </p>
                             </div>
+
                         </div>
+
+                        @forelse($books as $book)
+
+                            <div class="book-option mb-3">
+
+                                <div class="row align-items-center g-3">
+
+                                    <div class="col">
+
+                                        <div class="form-check">
+
+                                            <input class="form-check-input"
+                                                   type="checkbox"
+                                                   name="books[]"
+                                                   id="book-{{ $book->id }}"
+                                                   value="{{ $book->id }}"
+                                                   @checked(in_array($book->id, old('books', [])))>
+
+                                            <label class="form-check-label fw-semibold text-dark"
+                                                   for="book-{{ $book->id }}">
+                                                {{ $book->title }}
+                                            </label>
+
+                                        </div>
+
+                                        <div class="small text-muted ms-4 mt-2">
+
+                                            <i class="bi bi-box-seam me-1"></i>
+                                            Stok tersedia:
+
+                                            <span class="fw-semibold text-success">
+                                                {{ $book->stock_available }}
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+                                    <div class="col-12 col-sm-auto">
+
+                                        <label for="quantity-{{ $book->id }}"
+                                               class="form-label small fw-semibold text-muted mb-1">
+                                            Jumlah buku
+                                        </label>
+
+                                        <input type="number"
+                                               name="quantities[{{ $book->id }}]"
+                                               id="quantity-{{ $book->id }}"
+                                               class="form-control rounded-3"
+                                               style="width: 110px;"
+                                               value="{{ old('quantities.' . $book->id, 1) }}"
+                                               min="1"
+                                               max="{{ $book->stock_available }}">
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        @empty
+
+                            <div class="text-center py-5">
+
+                                <div class="loan-icon mx-auto mb-3"
+                                     style="width: 64px; height: 64px;">
+                                    <i class="bi bi-journal-x fs-2"></i>
+                                </div>
+
+                                <h6 class="fw-bold text-dark">
+                                    Tidak Ada Buku Tersedia
+                                </h6>
+
+                                <p class="text-muted small mb-0">
+                                    Saat ini belum ada buku dengan stok tersedia untuk dipinjam.
+                                </p>
+
+                            </div>
+
+                        @endforelse
+
+                        @error('books')
+                            <div class="text-danger small mt-2">
+                                <i class="bi bi-exclamation-circle me-1"></i>
+                                {{ $message }}
+                            </div>
+                        @enderror
+
                     </div>
-                @empty
-                    <div class="rounded-xl border border-dashed border-slate-300 bg-slate-50 px-5 py-12 text-center">
-                        <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-slate-200 text-slate-500">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253"/>
-                            </svg>
+
+                </div>
+
+                {{-- Catatan pengajuan --}}
+                <div class="card loan-card">
+
+                    <div class="card-body p-4">
+
+                        <div class="d-flex align-items-center gap-3 mb-4">
+
+                            <div class="loan-icon">
+                                <i class="bi bi-chat-left-text fs-5"></i>
+                            </div>
+
+                            <div>
+                                <h5 class="loan-section-title mb-1">
+                                    Catatan Pengajuan
+                                </h5>
+
+                                <p class="text-muted small mb-0">
+                                    Tambahkan informasi jika diperlukan.
+                                </p>
+                            </div>
+
                         </div>
-                        <p class="mt-4 font-semibold text-slate-700">Stok buku tidak tersedia</p>
-                        <p class="mt-1 text-sm text-slate-500">
-                            Belum ada buku yang dapat dipinjam saat ini.
-                        </p>
+
+                        <label for="notes" class="form-label fw-semibold">
+                            Catatan
+                            <span class="text-muted fw-normal">(opsional)</span>
+                        </label>
+
+                        <textarea name="notes"
+                                  id="notes"
+                                  rows="4"
+                                  class="form-control rounded-3 @error('notes') is-invalid @enderror"
+                                  placeholder="Tulis catatan tambahan di sini...">{{ old('notes') }}</textarea>
+
+                        @error('notes')
+                            <div class="invalid-feedback">
+                                {{ $message }}
+                            </div>
+                        @enderror
+
                     </div>
-                @endforelse
 
-                @error('books')
-                    <p class="mt-3 text-sm text-red-600">{{ $message }}</p>
-                @enderror
-
-                @error('books.*')
-                    <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                @enderror
-            </div>
-        </section>
-
-        {{-- Bagian 3: Catatan --}}
-        <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-            <div class="flex items-center gap-4 border-b border-slate-100 px-6 py-5">
-                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 font-bold text-[#1760B5]">
-                    03
                 </div>
-                <div>
-                    <h3 class="font-bold text-slate-800">Catatan Tambahan</h3>
-                    <p class="mt-1 text-xs text-slate-500">Tambahkan informasi jika diperlukan.</p>
+
+            </div>
+
+            {{-- Kolom samping --}}
+            <div class="col-lg-4">
+
+                {{-- Jadwal peminjaman --}}
+                <div class="card loan-card mb-4">
+
+                    <div class="card-body p-4">
+
+                        <div class="d-flex align-items-center gap-3 mb-4">
+
+                            <div class="loan-icon">
+                                <i class="bi bi-calendar-event fs-5"></i>
+                            </div>
+
+                            <div>
+                                <h5 class="loan-section-title mb-1">
+                                    Jadwal Peminjaman
+                                </h5>
+
+                                <p class="text-muted small mb-0">
+                                    Tentukan tanggal pengembalian.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <label for="due_date" class="form-label fw-semibold">
+                            Tanggal Jatuh Tempo
+                        </label>
+
+                        <input type="date"
+                               name="due_date"
+                               id="due_date"
+                               class="form-control rounded-3 @error('due_date') is-invalid @enderror"
+                               value="{{ old('due_date') }}"
+                               min="{{ now()->addDay()->toDateString() }}"
+                               required>
+
+                        @error('due_date')
+                            <div class="invalid-feedback">
+                                {{ $message }}
+                            </div>
+                        @enderror
+
+                        <div class="loan-info p-3 mt-3">
+
+                            <div class="d-flex gap-2">
+
+                                <i class="bi bi-info-circle text-primary"></i>
+
+                                <p class="small text-muted mb-0">
+                                    Pilih tanggal pengembalian sesuai ketentuan perpustakaan.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
                 </div>
+
+                {{-- Informasi pengajuan --}}
+                <div class="card loan-card mb-4"
+                     style="background: #F3F7FC;">
+
+                    <div class="card-body p-4">
+
+                        <div class="d-flex gap-3">
+
+                            <div class="loan-icon">
+                                <i class="bi bi-lightbulb fs-5"></i>
+                            </div>
+
+                            <div>
+                                <h6 class="fw-bold loan-heading mb-2">
+                                    Informasi Pengajuan
+                                </h6>
+
+                                <p class="small text-muted mb-0">
+                                    Pastikan buku yang dipilih dan jumlahnya sudah sesuai sebelum mengirim pengajuan.
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                {{-- Tombol aksi --}}
+                <div class="card loan-card">
+
+                    <div class="card-body p-3">
+
+                        <div class="d-grid">
+
+                            <button type="submit"
+                                    class="btn btn-loan-primary rounded-3 py-3 fw-semibold">
+                                <i class="bi bi-send-fill me-2"></i>
+                                Kirim Pengajuan
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
             </div>
 
-            <div class="p-6">
-                <label for="notes" class="mb-2 block text-sm font-semibold text-slate-700">
-                    Catatan <span class="font-normal text-slate-400">(Opsional)</span>
-                </label>
-
-                <textarea
-                    name="notes"
-                    id="notes"
-                    rows="4"
-                    maxlength="500"
-                    placeholder="Tuliskan catatan tambahan di sini..."
-                    class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-[#1760B5] focus:ring-4 focus:ring-blue-100 @error('notes') border-red-500 @enderror"
-                >{{ old('notes') }}</textarea>
-
-                @error('notes')
-                    <p class="mt-2 text-xs text-red-600">{{ $message }}</p>
-                @enderror
-            </div>
-        </section>
-
-        {{-- Informasi Pengajuan --}}
-        <div class="flex gap-3 rounded-xl border border-blue-100 bg-blue-50 p-4">
-            <span class="font-bold text-[#1760B5]">i</span>
-            <p class="text-xs leading-relaxed text-blue-800">
-                Pengajuan peminjaman akan diproses oleh petugas perpustakaan. Pastikan buku dan tanggal pengembalian sudah sesuai sebelum mengirim pengajuan.
-            </p>
-        </div>
-
-        {{-- Tombol Aksi --}}
-        <div class="flex flex-col-reverse gap-3 border-t border-slate-200 pt-5 sm:flex-row sm:justify-end">
-            <a
-                href="{{ route('loans.index') }}"
-                class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
-            >
-                Batal
-            </a>
-
-            <button
-                type="submit"
-                @disabled($books->isEmpty())
-                class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1760B5] px-7 py-3 text-sm font-semibold text-white shadow-md shadow-blue-900/10 transition hover:bg-[#102E68] disabled:cursor-not-allowed disabled:opacity-50"
-            >
-                Kirim Pengajuan
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-7-7 7 7-7 7"/>
-                </svg>
-            </button>
         </div>
 
     </form>
+
 </div>
+
 @endsection

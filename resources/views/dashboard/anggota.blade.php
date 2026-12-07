@@ -1,136 +1,320 @@
 @extends('layouts.admin')
 
-@section('title', 'Dashboard Anggota')
-
-@section('breadcrumb', 'Dashboard Anggota')
+@section('title', 'Dashboard Anggota - LibraBook')
+@section('breadcrumb', 'Dashboard')
 @section('page-title', 'Dashboard Anggota')
-@section('page-description', 'Selamat datang kembali di LibraBook.')
+@section('page-description', 'Selamat datang di layanan perpustakaan LibraBook.')
 
 @section('content')
-<div class="p-6 space-y-6">
 
-    <!-- Welcome Banner -->
-    <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-navy-primary to-royal-secondary p-8 text-white shadow-lg">
-        <div class="relative z-10 max-w-2xl">
-            <span class="text-sm font-medium text-blue-100">
-                DIGITAL LIBRARY LIBRABOOK
-            </span>
+<style>
+    .member-welcome {
+        background: linear-gradient(120deg, #102E68, #1760B5);
+        border-radius: 16px;
+        padding: 30px;
+        color: white;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(16, 46, 104, .10);
+    }
 
-            <h2 class="mt-3 text-2xl md:text-3xl font-bold font-headline">
+    .member-welcome::after {
+        content: "\f4c0";
+        font-family: "bootstrap-icons";
+        position: absolute;
+        right: 35px;
+        top: 5px;
+        font-size: 125px;
+        color: rgba(255,255,255,.08);
+    }
+
+    .member-welcome-content {
+        position: relative;
+        z-index: 1;
+    }
+
+    .member-welcome-label {
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: rgba(255,255,255,.75);
+        margin-bottom: 10px;
+    }
+
+    .member-welcome h3 {
+        font-size: 25px;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .member-welcome p {
+        max-width: 510px;
+        font-size: 14px;
+        line-height: 1.7;
+        color: rgba(255,255,255,.85);
+        margin-bottom: 20px;
+    }
+
+    .member-primary-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 10px 17px;
+        background: white;
+        color: #102E68;
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+        transition: .2s ease;
+    }
+
+    .member-primary-btn:hover {
+        background: #EAF2FF;
+        color: #102E68;
+        transform: translateY(-2px);
+    }
+
+    .member-section-title {
+        color: #102E68;
+        font-size: 17px;
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
+
+    .member-section-description {
+        color: #7B8798;
+        font-size: 13px;
+        margin-bottom: 20px;
+    }
+
+    .member-menu-card {
+        height: 100%;
+        background: white;
+        border: 1px solid #E8EDF5;
+        border-radius: 13px;
+        padding: 23px;
+        transition: .2s ease;
+    }
+
+    .member-menu-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 7px 22px rgba(16,46,104,.07);
+        border-color: #CBDCF5;
+    }
+
+    .member-menu-icon {
+        width: 46px;
+        height: 46px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #EDF4FF;
+        color: #1760B5;
+        border-radius: 11px;
+        font-size: 21px;
+        margin-bottom: 16px;
+    }
+
+    .member-menu-card h6 {
+        font-size: 15px;
+        font-weight: 700;
+        color: #1E293B;
+        margin-bottom: 8px;
+    }
+
+    .member-menu-card p {
+        color: #7B8798;
+        font-size: 12px;
+        line-height: 1.7;
+        min-height: 42px;
+        margin-bottom: 17px;
+    }
+
+    .member-menu-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        color: #1760B5;
+        font-size: 12px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: .2s ease;
+    }
+
+    .member-menu-link:hover {
+        color: #102E68;
+        gap: 11px;
+    }
+
+    .member-info {
+        background: #F0F6FF;
+        border: 1px solid #DCEAFF;
+        border-radius: 13px;
+        padding: 19px 22px;
+        display: flex;
+        align-items: flex-start;
+        gap: 13px;
+    }
+
+    .member-info-icon {
+        color: #1760B5;
+        font-size: 21px;
+    }
+
+    .member-info h6 {
+        font-size: 13px;
+        font-weight: 700;
+        color: #174B91;
+        margin-bottom: 5px;
+    }
+
+    .member-info p {
+        font-size: 12px;
+        color: #64748B;
+        line-height: 1.6;
+        margin-bottom: 0;
+    }
+
+    @media (max-width: 576px) {
+        .member-welcome {
+            padding: 24px 20px;
+        }
+
+        .member-welcome h3 {
+            font-size: 21px;
+        }
+
+        .member-welcome::after {
+            right: 5px;
+            font-size: 85px;
+        }
+
+        .member-menu-card {
+            padding: 19px;
+        }
+    }
+</style>
+
+<div class="container-fluid p-0">
+
+    {{-- Welcome Section --}}
+    <div class="member-welcome mb-4">
+
+        <div class="member-welcome-content">
+
+            <div class="member-welcome-label">
+                <i class="bi bi-stars me-1"></i>
+                Member Dashboard
+            </div>
+
+            <h3>
                 Halo, {{ Auth::user()->name }}!
-            </h2>
+            </h3>
 
-            <p class="mt-3 text-blue-100 leading-relaxed">
-                Selamat datang di LibraBook. Temukan buku favoritmu,
-                jelajahi koleksi perpustakaan, dan nikmati pengalaman
-                membaca yang lebih mudah.
+            <p>
+                Selamat datang di LibraBook. Temukan buku favoritmu
+                dan nikmati kemudahan layanan peminjaman buku
+                melalui perpustakaan kami.
             </p>
 
-            <a href="{{ route('catalog.index') }}"
-               class="inline-flex items-center gap-2 mt-6 px-5 py-3 rounded-lg bg-white text-navy-primary font-semibold hover:bg-blue-50 transition">
-                <span class="material-symbols-outlined">menu_book</span>
-                Jelajahi Katalog
-            </a>
-        </div>
-
-        <div class="absolute -right-10 -bottom-20 opacity-10">
-            <span class="material-symbols-outlined text-[260px]">
-                local_library
-            </span>
-        </div>
-    </div>
-
-    <!-- Informasi Layanan -->
-    <div>
-        <h3 class="text-lg font-bold text-navy-primary mb-4">
-            Layanan Perpustakaan
-        </h3>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-
-            <!-- Katalog -->
-            <a href="{{ route('catalog.index') }}"
-               class="group bg-white rounded-xl border border-blue-100 p-6 shadow-sm hover:shadow-md hover:-translate-y-1 transition">
-                <div class="w-12 h-12 rounded-xl bg-blue-100 text-royal-secondary flex items-center justify-center">
-                    <span class="material-symbols-outlined text-2xl">menu_book</span>
-                </div>
-
-                <h4 class="mt-4 font-bold text-navy-primary">
-                    Katalog Buku
-                </h4>
-
-                <p class="mt-2 text-sm text-gray-500 leading-relaxed">
-                    Jelajahi koleksi buku yang tersedia di perpustakaan.
-                </p>
-
-                <span class="inline-flex items-center gap-1 mt-4 text-sm font-semibold text-royal-secondary">
-                    Lihat Katalog
-                    <span class="material-symbols-outlined text-lg">arrow_forward</span>
-                </span>
-            </a>
-
-            <!-- Peminjaman -->
-            <a href="{{ route('loans.index') }}"
-               class="group bg-white rounded-xl border border-blue-100 p-6 shadow-sm hover:shadow-md hover:-translate-y-1 transition">
-                <div class="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center">
-                    <span class="material-symbols-outlined text-2xl">library_books</span>
-                </div>
-
-                <h4 class="mt-4 font-bold text-navy-primary">
-                    Peminjaman Saya
-                </h4>
-
-                <p class="mt-2 text-sm text-gray-500 leading-relaxed">
-                    Lihat daftar dan status pengajuan peminjaman bukumu.
-                </p>
-
-                <span class="inline-flex items-center gap-1 mt-4 text-sm font-semibold text-royal-secondary">
-                    Lihat Peminjaman
-                    <span class="material-symbols-outlined text-lg">arrow_forward</span>
-                </span>
-            </a>
-
-            <!-- Ajukan -->
             <a href="{{ route('loans.create') }}"
-               class="group bg-white rounded-xl border border-blue-100 p-6 shadow-sm hover:shadow-md hover:-translate-y-1 transition">
-                <div class="w-12 h-12 rounded-xl bg-green-100 text-green-600 flex items-center justify-center">
-                    <span class="material-symbols-outlined text-2xl">add_circle</span>
-                </div>
-
-                <h4 class="mt-4 font-bold text-navy-primary">
-                    Ajukan Peminjaman
-                </h4>
-
-                <p class="mt-2 text-sm text-gray-500 leading-relaxed">
-                    Ajukan peminjaman buku melalui formulir online.
-                </p>
-
-                <span class="inline-flex items-center gap-1 mt-4 text-sm font-semibold text-royal-secondary">
-                    Buat Pengajuan
-                    <span class="material-symbols-outlined text-lg">arrow_forward</span>
-                </span>
+               class="member-primary-btn">
+                <i class="bi bi-book-half"></i>
+                Ajukan Peminjaman
+                <i class="bi bi-arrow-right"></i>
             </a>
 
         </div>
     </div>
 
-    <!-- Informasi -->
-    <div class="bg-blue-50 border border-blue-100 rounded-xl p-5 flex items-start gap-4">
-        <span class="material-symbols-outlined text-royal-secondary text-2xl">
-            info
-        </span>
+    {{-- Menu Anggota --}}
+    <div class="mb-4">
+
+        <div class="mb-3">
+            <h5 class="member-section-title">
+                Menu Anggota
+            </h5>
+
+            <p class="member-section-description">
+                Akses layanan perpustakaan melalui menu berikut.
+            </p>
+        </div>
+
+        <div class="row g-3">
+
+            {{-- Peminjaman Saya --}}
+            <div class="col-md-6">
+                <div class="member-menu-card">
+
+                    <div class="member-menu-icon">
+                        <i class="bi bi-journal-bookmark"></i>
+                    </div>
+
+                    <h6>Peminjaman Saya</h6>
+
+                    <p>
+                        Lihat daftar peminjaman buku dan pantau
+                        status peminjaman yang sedang berlangsung.
+                    </p>
+
+                    <a href="{{ route('loans.index') }}"
+                       class="member-menu-link">
+                        Lihat Peminjaman
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                </div>
+            </div>
+
+            {{-- Ajukan Peminjaman --}}
+            <div class="col-md-6">
+                <div class="member-menu-card">
+
+                    <div class="member-menu-icon">
+                        <i class="bi bi-plus-circle"></i>
+                    </div>
+
+                    <h6>Ajukan Peminjaman</h6>
+
+                    <p>
+                        Ajukan peminjaman buku melalui formulir
+                        yang tersedia di LibraBook.
+                    </p>
+
+                    <a href="{{ route('loans.create') }}"
+                       class="member-menu-link">
+                        Mulai Pengajuan
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    {{-- Informasi --}}
+    <div class="member-info">
+
+        <div class="member-info-icon">
+            <i class="bi bi-info-circle-fill"></i>
+        </div>
 
         <div>
-            <h4 class="font-semibold text-navy-primary">
-                Informasi Anggota
-            </h4>
+            <h6>Informasi Layanan</h6>
 
-            <p class="text-sm text-gray-600 mt-1">
-                Pastikan selalu memeriksa status peminjaman dan tanggal
-                pengembalian buku melalui menu Peminjaman Saya.
+            <p>
+                Pastikan kamu memantau status peminjaman buku
+                secara berkala melalui menu Peminjaman Saya.
+                Jika membutuhkan bantuan, silakan hubungi
+                petugas perpustakaan.
             </p>
         </div>
+
     </div>
 
 </div>
+
 @endsection
