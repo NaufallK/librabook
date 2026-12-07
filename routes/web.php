@@ -10,6 +10,7 @@ use App\Http\Controllers\ShelfController;
 use App\Http\Controllers\LoanController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\LoanController;
 
 // Landing page untuk Guest
 Route::get('/', function () {
@@ -49,12 +50,20 @@ Route::middleware('auth')->group(function () {
     Route::get('/loans/create', [LoanController::class, 'create'])->name('loans.create');
     Route::post('/loans', [LoanController::class, 'store'])->name('loans.store');
 
+    // Peminjaman anggota
+    Route::get('/loans', [LoanController::class, 'index'])->name('loans.index');
+
+    Route::middleware('role:anggota')->group(function () {
+        Route::get('/loans/create', [LoanController::class, 'create'])->name('loans.create');
+        Route::post('/loans', [LoanController::class, 'store'])->name('loans.store');
+    });
+
     // Khusus petugas
     Route::middleware('role:petugas')->group(function () {
         Route::resource('categories', CategoryController::class)->except(['show']);
         Route::resource('books', BookController::class);
         Route::resource('shelves', ShelfController::class);
-        
+
         Route::get('/handovers', [HandoverController::class, 'index'])->name('handovers.index');
         Route::post('/handovers/{loan}', [HandoverController::class, 'store'])->name('handovers.store');
     });

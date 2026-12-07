@@ -176,7 +176,6 @@
         border-top: 1px solid #edf0f5;
     }
 
-    /* Tombol Ajukan Peminjaman */
     .loan-action {
         display: inline-flex;
         align-items: center;
@@ -282,13 +281,10 @@
 
     {{-- Heading Anggota --}}
     @unless($isPetugas)
-
         <div class="loan-heading mb-4">
-
             <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
 
                 <div class="d-flex align-items-center gap-3">
-
                     <div class="loan-heading-icon">
                         <i class="bi bi-journal-bookmark"></i>
                     </div>
@@ -297,7 +293,6 @@
                         <h4>Peminjaman Saya</h4>
                         <p>Pantau daftar dan status peminjaman buku Anda.</p>
                     </div>
-
                 </div>
 
                 <a href="{{ route('loans.create') }}" class="loan-action">
@@ -306,18 +301,13 @@
                 </a>
 
             </div>
-
         </div>
-
     @endunless
 
     {{-- Heading Petugas --}}
     @if($isPetugas)
-
         <div class="card border-0 shadow-sm rounded-4 mb-4">
-
             <div class="card-body p-4">
-
                 <div>
                     <h5 class="fw-bold mb-1" style="color:#102e68;">
                         <i class="bi bi-journal-arrow-up me-2"></i>
@@ -328,11 +318,8 @@
                         Informasi transaksi peminjaman buku anggota.
                     </p>
                 </div>
-
             </div>
-
         </div>
-
     @endif
 
     {{-- Tabel Peminjaman --}}
@@ -361,7 +348,6 @@
         </div>
 
         <div class="table-responsive">
-
             <table class="table table-hover align-middle loan-table">
 
                 <thead>
@@ -380,9 +366,7 @@
                 </thead>
 
                 <tbody>
-
                     @forelse($loans as $loan)
-
                         <tr>
 
                             <td class="ps-4">
@@ -410,9 +394,7 @@
 
                             <td>
                                 @foreach($loan->details as $detail)
-
                                     <div class="loan-book">
-
                                         <i class="bi bi-book me-1 text-muted"></i>
 
                                         {{ $detail->book->title ?? '-' }}
@@ -420,9 +402,7 @@
                                         <span class="loan-quantity ms-1">
                                             {{ $detail->quantity }}x
                                         </span>
-
                                     </div>
-
                                 @endforeach
                             </td>
 
@@ -449,9 +429,7 @@
                         </tr>
 
                     @empty
-
                         <tr>
-
                             <td colspan="{{ $isPetugas ? 6 : 5 }}"
                                 class="loan-empty">
 
@@ -466,36 +444,26 @@
                                 </p>
 
                                 @unless($isPetugas)
-
                                     <a href="{{ route('loans.create') }}"
                                        class="loan-empty-action mt-3">
-
                                         <i class="bi bi-plus-lg"></i>
                                         Ajukan Peminjaman
-
                                     </a>
-
                                 @endunless
 
                             </td>
-
                         </tr>
-
                     @endforelse
-
                 </tbody>
 
             </table>
-
         </div>
 
         {{-- Pagination --}}
         @if($loans->hasPages())
-
             <div class="loan-pagination">
                 {{ $loans->links('pagination::bootstrap-5') }}
             </div>
-
         @endif
 
     </div>

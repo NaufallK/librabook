@@ -110,9 +110,7 @@
 
 <div class="loan-page">
 
-    {{-- Header halaman --}}
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
-
         <div>
             <h4 class="fw-bold loan-heading mb-1">
                 <i class="bi bi-journal-plus me-2"></i>
@@ -129,14 +127,11 @@
             <i class="bi bi-arrow-left me-2"></i>
             Kembali
         </a>
-
     </div>
 
-    {{-- Pesan error session --}}
     @if(session('error'))
         <div class="alert alert-danger alert-dismissible fade show border-0 shadow-sm rounded-3 mb-4"
              role="alert">
-
             <i class="bi bi-exclamation-circle-fill me-2"></i>
             {{ session('error') }}
 
@@ -146,10 +141,8 @@
         </div>
     @endif
 
-    {{-- Pesan validasi --}}
     @if($errors->any())
         <div class="alert alert-danger border-0 shadow-sm rounded-3 mb-4">
-
             <div class="fw-semibold mb-2">
                 <i class="bi bi-exclamation-triangle-fill me-2"></i>
                 Pengajuan belum dapat diproses
@@ -160,7 +153,6 @@
                     <li>{{ $error }}</li>
                 @endforeach
             </ul>
-
         </div>
     @endif
 
@@ -169,16 +161,12 @@
 
         <div class="row g-4">
 
-            {{-- Kolom utama --}}
             <div class="col-lg-8">
 
-                {{-- Pilih buku --}}
                 <div class="card loan-card mb-4 overflow-hidden">
-
                     <div class="card-body p-4">
 
                         <div class="d-flex align-items-center gap-3 mb-4">
-
                             <div class="loan-icon">
                                 <i class="bi bi-book-half fs-5"></i>
                             </div>
@@ -192,19 +180,15 @@
                                     Pilih satu atau beberapa buku yang ingin dipinjam.
                                 </p>
                             </div>
-
                         </div>
 
                         @forelse($books as $book)
 
                             <div class="book-option mb-3">
-
                                 <div class="row align-items-center g-3">
 
                                     <div class="col">
-
                                         <div class="form-check">
-
                                             <input class="form-check-input"
                                                    type="checkbox"
                                                    name="books[]"
@@ -216,24 +200,19 @@
                                                    for="book-{{ $book->id }}">
                                                 {{ $book->title }}
                                             </label>
-
                                         </div>
 
                                         <div class="small text-muted ms-4 mt-2">
-
                                             <i class="bi bi-box-seam me-1"></i>
                                             Stok tersedia:
 
                                             <span class="fw-semibold text-success">
                                                 {{ $book->stock_available }}
                                             </span>
-
                                         </div>
-
                                     </div>
 
                                     <div class="col-12 col-sm-auto">
-
                                         <label for="quantity-{{ $book->id }}"
                                                class="form-label small fw-semibold text-muted mb-1">
                                             Jumlah buku
@@ -247,17 +226,14 @@
                                                value="{{ old('quantities.' . $book->id, 1) }}"
                                                min="1"
                                                max="{{ $book->stock_available }}">
-
                                     </div>
 
                                 </div>
-
                             </div>
 
                         @empty
 
                             <div class="text-center py-5">
-
                                 <div class="loan-icon mx-auto mb-3"
                                      style="width: 64px; height: 64px;">
                                     <i class="bi bi-journal-x fs-2"></i>
@@ -270,7 +246,6 @@
                                 <p class="text-muted small mb-0">
                                     Saat ini belum ada buku dengan stok tersedia untuk dipinjam.
                                 </p>
-
                             </div>
 
                         @endforelse
@@ -283,16 +258,12 @@
                         @enderror
 
                     </div>
-
                 </div>
 
-                {{-- Catatan pengajuan --}}
                 <div class="card loan-card">
-
                     <div class="card-body p-4">
 
                         <div class="d-flex align-items-center gap-3 mb-4">
-
                             <div class="loan-icon">
                                 <i class="bi bi-chat-left-text fs-5"></i>
                             </div>
@@ -306,7 +277,6 @@
                                     Tambahkan informasi jika diperlukan.
                                 </p>
                             </div>
-
                         </div>
 
                         <label for="notes" class="form-label fw-semibold">
@@ -327,21 +297,16 @@
                         @enderror
 
                     </div>
-
                 </div>
 
             </div>
 
-            {{-- Kolom samping --}}
             <div class="col-lg-4">
 
-                {{-- Jadwal peminjaman --}}
                 <div class="card loan-card mb-4">
-
                     <div class="card-body p-4">
 
                         <div class="d-flex align-items-center gap-3 mb-4">
-
                             <div class="loan-icon">
                                 <i class="bi bi-calendar-event fs-5"></i>
                             </div>
@@ -355,7 +320,6 @@
                                     Tentukan tanggal pengembalian.
                                 </p>
                             </div>
-
                         </div>
 
                         <label for="due_date" class="form-label fw-semibold">
@@ -377,29 +341,20 @@
                         @enderror
 
                         <div class="loan-info p-3 mt-3">
-
                             <div class="d-flex gap-2">
-
                                 <i class="bi bi-info-circle text-primary"></i>
 
                                 <p class="small text-muted mb-0">
                                     Pilih tanggal pengembalian sesuai ketentuan perpustakaan.
                                 </p>
-
                             </div>
-
                         </div>
 
                     </div>
-
                 </div>
 
-                {{-- Informasi pengajuan --}}
-                <div class="card loan-card mb-4"
-                     style="background: #F3F7FC;">
-
+                <div class="card loan-card mb-4" style="background: #F3F7FC;">
                     <div class="card-body p-4">
-
                         <div class="d-flex gap-3">
 
                             <div class="loan-icon">
@@ -417,34 +372,24 @@
                             </div>
 
                         </div>
-
                     </div>
-
                 </div>
 
-                {{-- Tombol aksi --}}
                 <div class="card loan-card">
-
                     <div class="card-body p-3">
-
                         <div class="d-grid">
-
                             <button type="submit"
                                     class="btn btn-loan-primary rounded-3 py-3 fw-semibold">
                                 <i class="bi bi-send-fill me-2"></i>
                                 Kirim Pengajuan
                             </button>
-
                         </div>
-
                     </div>
-
                 </div>
 
             </div>
 
         </div>
-
     </form>
 
 </div>
