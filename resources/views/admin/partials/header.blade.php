@@ -1,117 +1,160 @@
-<header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
-    <div class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+@php
+    $user = Auth::user();
+    $isPetugas = $user->hasRole('petugas');
+@endphp
 
-        <!-- Left: Mobile Sidebar Toggle + Breadcrumb, Page Title & Description -->
-        <div class="flex items-center gap-gutter-md min-w-0">
-            <button
-                type="button"
-                aria-label="Buka menu navigasi admin"
-                onclick="toggleAdminSidebar()"
-                class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md border border-light-outline-variant text-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change shrink-0"
-            >
-                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
-            </button>
+<header class="admin-header sticky-top bg-white border-bottom shadow-sm">
+    <div class="container-fluid px-4 py-3">
+        <div class="d-flex align-items-center justify-content-between gap-3">
 
-            <div class="flex flex-col min-w-0">
-                <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 font-body text-label-sm text-light-on-surface-muted">
-                    <a href="{{ route('dashboard') }}" class="hover:text-light-secondary transition-colors duration-state-change ease-state-change">
-                        Dashboard
-                    </a>
-                    <span aria-hidden="true">/</span>
-                    <span class="text-light-secondary">
-                        @yield('breadcrumb', 'Dashboard')
-                    </span>
-                </nav>
+            {{-- Kiri: Toggle dan informasi halaman --}}
+            <div class="d-flex align-items-center gap-3 min-w-0">
 
-                <h1 class="font-headline text-title-lg text-light-on-surface">
-                    @yield('page-title', 'Dashboard')
-                </h1>
-
-                <p class="font-body text-body-sm text-light-on-surface-muted truncate">
-                    @yield('page-description', 'Kelola sistem perpustakaan Librabook.')
-                </p>
-            </div>
-        </div>
-
-        <!-- Right: Notification + Admin Profile -->
-        <div class="flex items-center gap-gutter-md shrink-0">
-
-            <!-- Notification -->
-            <div class="relative">
                 <button
                     type="button"
-                    aria-label="Notifikasi admin"
-                    onclick="toggleDropdown('admin-notif-dropdown', 'admin-profile-dropdown')"
-                    class="relative inline-flex items-center justify-center w-10 h-10 rounded-md border border-light-outline-variant bg-light-surface text-light-on-surface-muted hover:bg-light-surface-container-low hover:text-light-secondary transition-colors duration-state-change ease-state-change"
-                >
-                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
-                    <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-light-secondary" aria-hidden="true"></span>
+                    class="btn btn-outline-primary d-lg-none"
+                    onclick="toggleAdminSidebar()"
+                    aria-label="Buka menu navigasi">
+                    <i class="bi bi-list fs-4"></i>
                 </button>
 
-                <div id="admin-notif-dropdown" class="hidden absolute right-0 mt-gutter-xs w-80 rounded-lg bg-light-surface border border-light-outline-variant shadow-lg p-gutter-md flex flex-col gap-gutter-sm z-50">
-                    <div class="flex items-center justify-between pb-gutter-xs border-b border-light-outline-variant">
-                        <span class="font-title text-label-lg text-light-on-surface">Notifikasi Sistem</span>
-                        <span class="px-2 py-0.5 rounded-full bg-light-surface-container-low text-light-secondary font-label text-label-sm tabular-nums">4 Baru</span>
-                    </div>
+                <div class="min-w-0">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb mb-1 small">
+                            <li class="breadcrumb-item">
+                                <a href="{{ route('dashboard') }}"
+                                   class="text-decoration-none">
+                                    Dashboard
+                                </a>
+                            </li>
 
-                    <div class="flex flex-col gap-gutter-sm">
-                        <div class="p-gutter-sm rounded-md bg-light-surface-container-low">
-                            <p class="font-label text-label-md text-light-on-surface">18 Reservasi Menunggu</p>
-                            <p class="font-body text-body-sm text-light-on-surface-muted mt-0.5">
-                                Segera tinjau pengajuan reservasi baru dari anggota.
-                            </p>
-                        </div>
+                            @hasSection('breadcrumb')
+                                <li class="breadcrumb-item active"
+                                    aria-current="page">
+                                    @yield('breadcrumb')
+                                </li>
+                            @endif
+                        </ol>
+                    </nav>
 
-                        <div class="p-gutter-sm rounded-md bg-light-surface-container-low">
-                            <p class="font-label text-label-md text-light-on-surface">Stok Buku Menipis</p>
-                            <p class="font-body text-body-sm text-light-on-surface-muted mt-0.5">
-                                "Negeri 5 Menara" saat ini berstatus habis.
-                            </p>
-                        </div>
-                    </div>
+                    <h5 class="fw-bold text-navy mb-1">
+                        @yield('page-title', 'Dashboard')
+                    </h5>
+
+                    <p class="text-secondary small mb-0">
+                        @yield(
+                            'page-description',
+                            $isPetugas
+                                ? 'Kelola sistem perpustakaan LibraBook.'
+                                : 'Selamat datang di layanan perpustakaan LibraBook.'
+                        )
+                    </p>
                 </div>
             </div>
 
-            <!-- Admin Profile -->
-            <div class="relative">
-                <button
-                    type="button"
-                    onclick="toggleDropdown('admin-profile-dropdown', 'admin-notif-dropdown')"
-                    class="inline-flex items-center gap-gutter-sm pl-1.5 pr-gutter-sm py-1 rounded-md border border-light-outline-variant bg-light-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change"
-                >
-                    <div class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center shrink-0">
-                        {{ collect(explode(' ', Auth::user()->name))->map(fn ($word) => strtoupper(substr($word, 0, 1)))->take(2)->implode('') }}
-                    </div>
+            {{-- Kanan: Profil --}}
+            <div class="d-flex align-items-center flex-shrink-0">
 
-                    <div class="hidden sm:flex flex-col items-start text-left">
-                        <span class="font-label text-label-md text-light-on-surface leading-tight">
-                            {{ Auth::user()->name }}
-                        </span>
-                        <span class="font-body text-label-sm text-light-on-surface-muted leading-tight">
-                            Administrator
-                        </span>
-                    </div>
+                <div class="dropdown">
+                    <button
+                        type="button"
+                        class="btn btn-light border d-flex align-items-center gap-2"
+                        data-bs-toggle="dropdown"
+                        aria-expanded="false">
 
-                    <span class="material-symbols-outlined text-title-md text-light-on-surface-muted" aria-hidden="true">expand_more</span>
-                </button>
+                        <div class="admin-avatar">
+                            {{ collect(explode(' ', $user->name))->map(fn ($word) => strtoupper(substr($word, 0, 1)))->take(2)->implode('') }}
+                        </div>
 
-                <div id="admin-profile-dropdown" class="hidden absolute right-0 mt-gutter-xs w-48 rounded-lg bg-light-surface border border-light-outline-variant shadow-lg py-gutter-xs z-50">
-                    <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-2 font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low">
-                        <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">settings</span>
-                        <span>Pengaturan Sistem</span>
-                    </a>
+                        <div class="text-start d-none d-sm-block">
+                            <div class="fw-semibold small text-dark">
+                                {{ $user->name }}
+                            </div>
 
-                    <div class="border-t border-light-outline-variant my-gutter-xs"></div>
+                            <div class="text-secondary" style="font-size: 11px;">
+                                {{ $isPetugas ? 'Petugas' : 'Anggota' }}
+                            </div>
+                        </div>
 
-                    <form action="{{ route('logout') }}" method="POST">
-                        @csrf
-                        <button type="submit" class="w-full flex items-center gap-gutter-sm px-gutter-md py-2 font-body text-body-sm text-light-error hover:bg-light-surface-container-low">
-                            <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
-                            <span>Logout</span>
-                        </button>
-                    </form>
+                        <i class="bi bi-chevron-down small"></i>
+                    </button>
+
+                    <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2">
+                        <li>
+                            <h6 class="dropdown-header">
+                                Akun Pengguna
+                            </h6>
+                        </li>
+
+                        <li>
+                            <div class="dropdown-item-text">
+                                <div class="fw-semibold text-dark">
+                                    {{ $user->name }}
+                                </div>
+                                <small class="text-muted">
+                                    {{ $user->email }}
+                                </small>
+                            </div>
+                        </li>
+
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+
+                        <li>
+                            <form action="{{ route('logout') }}" method="POST">
+                                @csrf
+
+                                <button type="submit"
+                                        class="dropdown-item text-danger">
+                                    <i class="bi bi-box-arrow-right me-2"></i>
+                                    Logout
+                                </button>
+                            </form>
+                        </li>
+                    </ul>
                 </div>
+
             </div>
         </div>
     </div>
 </header>
+
+<style>
+    .admin-header {
+        z-index: 100;
+    }
+
+    .admin-avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: #102E68;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        font-weight: 700;
+        flex-shrink: 0;
+    }
+
+    .admin-header .breadcrumb {
+        font-size: 12px;
+    }
+
+    .admin-header .breadcrumb-item.active {
+        color: #64748b;
+    }
+
+    .admin-header .dropdown-item-text {
+        padding: 8px 16px;
+    }
+
+    @media (max-width: 576px) {
+        .admin-header .container-fluid {
+            padding-left: 12px !important;
+            padding-right: 12px !important;
+        }
+    }
+</style>

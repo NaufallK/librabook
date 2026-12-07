@@ -1,60 +1,79 @@
 {{-- Form input rak --}}
-<div class="space-y-gutter-md">
 
-    <div>
-        <label for="code" class="block font-label text-label-md mb-2">Kode Rak</label>
-        <input type="text" id="code" name="code"
-            value="{{ old('code', $shelf->code ?? '') }}"
-            required maxlength="255"
-            class="w-full px-4 py-2.5 rounded-md border border-light-outline-variant">
-        @error('code')
-            <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
-        @enderror
-    </div>
-
-    <div>
-        <label for="location" class="block font-label text-label-md mb-2">Lokasi Rak</label>
-        <input type="text" id="location" name="location"
-            value="{{ old('location', $shelf->location ?? '') }}"
-            required maxlength="255"
-            class="w-full px-4 py-2.5 rounded-md border border-light-outline-variant">
-        @error('location')
-            <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
-        @enderror
-    </div>
-
-    <div>
-        <label for="capacity" class="block font-label text-label-md mb-2">Kapasitas Buku</label>
-        <input type="number" id="capacity" name="capacity"
-            value="{{ old('capacity', $shelf->capacity ?? '') }}"
-            min="1" required
-            class="w-full px-4 py-2.5 rounded-md border border-light-outline-variant">
-        @error('capacity')
-            <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
-        @enderror
-    </div>
-
-    <div>
-        <label for="status" class="block font-label text-label-md mb-2">Status Rak</label>
-        <select id="status" name="status" required
-            class="w-full px-4 py-2.5 rounded-md border border-light-outline-variant">
-            <option value="1" {{ (string) old('status', $shelf->status ?? 1) === '1' ? 'selected' : '' }}>Aktif</option>
-            <option value="0" {{ (string) old('status', $shelf->status ?? 1) === '0' ? 'selected' : '' }}>Nonaktif</option>
-        </select>
-        @error('status')
-            <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
-        @enderror
-    </div>
-
+<div class="mb-3">
+    <label for="code" class="form-label fw-semibold">Kode Rak</label>
+    <input
+        type="text"
+        id="code"
+        name="code"
+        value="{{ old('code', $shelf->code ?? '') }}"
+        required
+        maxlength="255"
+        class="form-control @error('code') is-invalid @enderror"
+    >
+    @error('code')
+        <div class="invalid-feedback">{{ $message }}</div>
+    @enderror
 </div>
 
-<div class="flex justify-end gap-3 mt-6">
-    <a href="{{ route('shelves.index') }}"
-        class="px-5 py-2.5 rounded-md border border-light-outline-variant">
+<div class="mb-3">
+    <label for="location" class="form-label fw-semibold">Lokasi Rak</label>
+    <input
+        type="text"
+        id="location"
+        name="location"
+        value="{{ old('location', $shelf->location ?? '') }}"
+        required
+        maxlength="255"
+        class="form-control @error('location') is-invalid @enderror"
+    >
+    @error('location')
+        <div class="invalid-feedback">{{ $message }}</div>
+    @enderror
+</div>
+
+<div class="mb-3">
+    <label for="capacity" class="form-label fw-semibold">Kapasitas Buku</label>
+    <input
+        type="number"
+        id="capacity"
+        name="capacity"
+        value="{{ old('capacity', $shelf->capacity ?? '') }}"
+        min="1"
+        required
+        class="form-control @error('capacity') is-invalid @enderror"
+    >
+    @error('capacity')
+        <div class="invalid-feedback">{{ $message }}</div>
+    @enderror
+</div>
+
+<div class="mb-3">
+    <label for="status" class="form-label fw-semibold">Status Rak</label>
+    <select
+        id="status"
+        name="status"
+        required
+        class="form-select @error('status') is-invalid @enderror"
+    >
+        <option value="1" {{ (string) old('status', $shelf->status ?? 1) === '1' ? 'selected' : '' }}>
+            Aktif
+        </option>
+        <option value="0" {{ (string) old('status', $shelf->status ?? 1) === '0' ? 'selected' : '' }}>
+            Nonaktif
+        </option>
+    </select>
+    @error('status')
+        <div class="invalid-feedback">{{ $message }}</div>
+    @enderror
+</div>
+
+<div class="d-flex justify-content-end gap-2 mt-4">
+    <a href="{{ route('shelves.index') }}" class="btn btn-outline-secondary">
         Batal
     </a>
-    <button type="submit"
-        class="px-5 py-2.5 rounded-md bg-light-primary text-white">
+
+    <button type="submit" class="btn btn-primary">
         {{ $buttonText }}
     </button>
 </div>
