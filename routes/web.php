@@ -1,5 +1,4 @@
 <?php
-
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\BookController;
@@ -7,6 +6,7 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HandoverController;
 use App\Http\Controllers\ShelfController;
+use App\Http\Controllers\ReturnController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\LoanController;
 
@@ -40,5 +40,11 @@ Route::middleware('role:anggota')->group(function () {
         Route::resource('shelves', ShelfController::class);
         Route::get('/handovers', [HandoverController::class, 'index'])->name('handovers.index');
         Route::post('/handovers/{loan}', [HandoverController::class, 'store'])->name('handovers.store');
+        Route::get('/returns', [ReturnController::class, 'index'])
+    ->name('returns.index');
+    Route::get('/returns/{loan}', [ReturnController::class, 'show'])
+    ->name('returns.show');
+    Route::post('/returns/{loan}', [ReturnController::class, 'store'])
+    ->name('returns.store');
     });
 });
