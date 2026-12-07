@@ -4,8 +4,8 @@
 
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-3">
-    <h3 class="mb-0">Serah Terima Buku (Handover)</h3>
-    <a href="{{ route('books.index') }}" class="btn btn-outline-primary">Master Buku</a>
+    <h3 class="mb-0">Serah Terima Buku (T3)</h3>
+    <a href="{{ route('books.index') }}" class="btn btn-outline-secondary">Master Buku</a>
 </div>
 
 @if(session('success'))
@@ -17,31 +17,38 @@
 @endif
 
 <div class="card mb-4">
-    <div class="card-header bg-primary text-white">
-        Peminjaman Disetujui (Siap Diserahkan)
-    </div>
+    <div class="card-header bg-dark text-white">Peminjaman Disetujui (Siap Diserahkan)</div>
     <div class="card-body table-responsive">
-        <table class="table table-bordered align-middle mb-0">
-            <thead>
+        <table class="table table-bordered table-hover align-middle mb-0">
+            <thead class="table-light">
                 <tr>
-                    <th>ID Pinjam</th>
-                    <th>Peminjam</th>
-                    <th>Buku</th>
-                    <th class="text-center">Stok Tersedia</th>
-                    <th>Catatan & Aksi Serah Terima</th>
+                    <th width="80">ID Loan</th>
+                    <th>Nama Peminjam</th>
+                    <th>Daftar Buku</th>
+                    <th width="120">Status</th>
+                    <th width="320">Proses Serah Terima</th>
                 </tr>
             </thead>
             <tbody>
-                @forelse($approvedLoans as $loan)
+                @forelse ($loans as $loan)
                     <tr>
                         <td>#{{ $loan->id }}</td>
                         <td>{{ $loan->user->name ?? '-' }}</td>
-                        <td>{{ $loan->book->title ?? '-' }} (<code>{{ $loan->book->code ?? '-' }}</code>)</td>
-                        <td class="text-center">{{ $loan->book->stock_available ?? 0 }}</td>
+                        <td>
+                            <ul class="mb-0 ps-3">
+                                @foreach ($loan->details as $detail)
+                                    <li>
+                                        <code>{{ $detail->book->code ?? '' }}</code> - {{ $detail->book->title ?? '-' }}
+                                        <strong>({{ $detail->quantity ?? 1 }} buku)</strong>
+                                    </li>
+                                @endforeach
+                            </ul>
+                        </td>
+                        <td><span class="badge bg-info text-dark">{{ $loan->status }}</span></td>
                         <td>
                             <form action="{{ route('handovers.store', $loan) }}" method="POST" class="d-flex gap-2">
                                 @csrf
-                                <input type="text" name="notes" class="form-control form-control-sm" placeholder="Catatan kondisi buku (opsional)">
+                                <input type="text" name="notes" class="form-control form-control-sm" placeholder="Catatan (opsional)">
                                 <button type="submit" class="btn btn-sm btn-success text-nowrap" onclick="return confirm('Proses serah terima buku ini?')">
                                     Serahkan Buku
                                 </button>
@@ -50,7 +57,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="5" class="text-center text-muted py-3">Tidak ada peminjaman berstatus disetujui yang menunggu serah terima.</td>
+                        <td colspan="5" class="text-center text-muted py-3">Tidak ada peminjaman berstatus disetujui.</td>
                     </tr>
                 @endforelse
             </tbody>
@@ -59,14 +66,13 @@
 </div>
 
 <div class="card">
-    <div class="card-header bg-dark text-white">
-        Riwayat Serah Terima Buku
-    </div>
+    <div class="card-header">Riwayat Serah Terima Terbaru</div>
     <div class="card-body table-responsive">
-        <table class="table table-bordered table-striped align-middle mb-0">
-            <thead>
+        <table class="table table-bordered align-middle mb-0">
+            <thead class="table-light">
                 <tr>
-                    <th>Waktu Serah Terima</th>
+                    <th>Waktu</th>
+                    <th>ID Loan</th>
                     <th>Peminjam</th>
                     <th>Buku</th>
                     <th>Petugas</th>
@@ -74,25 +80,28 @@
                 </tr>
             </thead>
             <tbody>
-                @forelse($handovers as $handover)
+                @forelse ($handovers as $handover)
                     <tr>
-                        <td>{{ $handover->handed_over_at?->format('d M Y H:i') }}</td>
+                        <td>{{ $handover->handed_over_at?->format('d/m/Y H:i') }}</td>
+                        <td>#{{ $handover->loan_id }}</td>
                         <td>{{ $handover->loan->user->name ?? '-' }}</td>
-                        <td>{{ $handover->loan->book->title ?? '-' }}</td>
+                        <td>
+                            <ul class="mb-0 ps-3">
+                                @foreach ($handover->loan->details ?? [] as $detail)
+                                    <li>{{ $detail->book->title ?? '-' }} ({{ $detail->quantity ?? 1 }})</li>
+                                @endforeach
+                            </ul>
+                        </td>
                         <td>{{ $handover->officer->name ?? '-' }}</td>
-                        <td>{{ $handover->notes ?? '-' }}</td>
+                        <td>{{ $handover->notes ?: '-' }}</td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="5" class="text-center text-muted py-3">Belum ada riwayat serah terima.</td>
+                        <td colspan="6" class="text-center text-muted py-3">Belum ada riwayat serah terima.</td>
                     </tr>
                 @endforelse
             </tbody>
         </table>
     </div>
-</div>
-
-<div class="mt-3">
-    {{ $handovers->links() }}
 </div>
 @endsection

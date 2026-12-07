@@ -69,6 +69,6 @@
 </div>
 
 <div class="mt-3">
-    {{ $books->links() }}
+    {{ $books->links('pagination::bootstrap-5') }}
 </div>
 @endsection

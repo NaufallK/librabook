@@ -10,44 +10,63 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
+use RuntimeException;
 
 class HandoverController extends Controller
 {
     public function index(): View
     {
-        $approvedLoans = Loan::with(['user', 'book'])
+        $loans = Loan::with(['user', 'details.book'])
             ->where('status', 'disetujui')
             ->latest()
             ->get();
 
-        $handovers = Handover::with(['loan.user', 'loan.book', 'officer'])
+        $handovers = Handover::with(['loan.user', 'loan.details.book', 'officer'])
             ->latest('handed_over_at')
-            ->paginate(10);
+            ->take(10)
+            ->get();
 
-        return view('handovers.index', compact('approvedLoans', 'handovers'));
+        return view('handovers.index', compact('loans', 'handovers'));
     }
 
-    public function store(Request $request, Loan $loan): RedirectResponse
+    public function store(Request $request, ?Loan $loan = null): RedirectResponse
     {
-        $request->validate([
-            'notes' => ['nullable', 'string', 'max:500'],
+        $validated = $request->validate([
+            'loan_id' => [$loan ? 'nullable' : 'required', 'integer', 'exists:loans,id'],
+            'notes'   => ['nullable', 'string', 'max:1000'],
         ]);
 
+        $loanId = $loan?->id ?? $validated['loan_id'];
+        $notes = $validated['notes'] ?? null;
+
         try {
-            DB::transaction(function () use ($request, $loan) {
-                $lockedLoan = Loan::where('id', $loan->id)->lockForUpdate()->firstOrFail();
+            DB::transaction(function () use ($loanId, $notes) {
+                $lockedLoan = Loan::with('details')
+                    ->whereKey($loanId)
+                    ->lockForUpdate()
+                    ->firstOrFail();
 
                 if ($lockedLoan->status !== 'disetujui') {
-                    throw new \RuntimeException('Serah terima hanya boleh untuk peminjaman berstatus disetujui.');
+                    throw new RuntimeException('Peminjaman ini tidak berstatus disetujui.');
                 }
 
-                $book = Book::where('id', $lockedLoan->book_id)->lockForUpdate()->firstOrFail();
-
-                if ($book->stock_available < 1) {
-                    throw new \RuntimeException('Stok tersedia buku habis.');
+                if ($lockedLoan->details->isEmpty()) {
+                    throw new RuntimeException('Detail buku pada transaksi peminjaman ini kosong.');
                 }
 
-                $book->decrement('stock_available');
+                foreach ($lockedLoan->details as $detail) {
+                    $qty = (int) ($detail->quantity ?? 1);
+
+                    $book = Book::whereKey($detail->book_id)
+                        ->lockForUpdate()
+                        ->firstOrFail();
+
+                    if ($book->stock_available < $qty) {
+                        throw new RuntimeException("Stok tersedia untuk buku \"{$book->title}\" tidak mencukupi.");
+                    }
+
+                    $book->decrement('stock_available', $qty);
+                }
 
                 $lockedLoan->update([
                     'status' => 'dipinjam',
@@ -57,13 +76,15 @@ class HandoverController extends Controller
                     'loan_id'        => $lockedLoan->id,
                     'officer_id'     => Auth::id(),
                     'handed_over_at' => now(),
-                    'notes'          => $request->input('notes'),
+                    'notes'          => $notes,
                 ]);
             });
-        } catch (\RuntimeException $e) {
+        } catch (RuntimeException $e) {
             return back()->with('error', $e->getMessage());
         }
 
-        return redirect()->route('handovers.index')->with('success', 'Serah terima buku berhasil dicatat.');
+        return redirect()
+            ->route('handovers.index')
+            ->with('success', 'Serah terima buku berhasil diproses (status: dipinjam).');
     }
 }

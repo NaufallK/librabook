@@ -23,11 +23,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
-    // Khusus untuk role petugas
     Route::middleware('role:petugas')->group(function () {
         Route::resource('categories', CategoryController::class)->except(['show']);
         Route::resource('books', BookController::class);
         Route::get('/handovers', [HandoverController::class, 'index'])->name('handovers.index');
-        Route::post('/handovers/{loan}', [HandoverController::class, 'store'])->name('handovers.store');
+        Route::post('/handovers/{loan?}', [HandoverController::class, 'store'])->name('handovers.store');
     });
 });
