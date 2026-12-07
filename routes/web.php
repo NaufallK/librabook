@@ -10,7 +10,6 @@ use App\Http\Controllers\ShelfController;
 use App\Http\Controllers\LoanController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\LoanController;
 
 // Landing page untuk Guest
 Route::get('/', function () {
@@ -18,7 +17,7 @@ Route::get('/', function () {
         return redirect()->route('dashboard');
     }
 
-    return view('welcome');
+    return view('guest.welcome');
 })->name('home');
 
 // Katalog publik (Guest dan User yang login)
