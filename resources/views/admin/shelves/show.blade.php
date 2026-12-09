@@ -233,12 +233,6 @@
                     </p>
                 </div>
             </div>
-
-            <a href="{{ route('shelves.edit', $shelf) }}"
-               class="btn btn-edit-shelf">
-                <i class="bi bi-pencil-square me-1"></i>
-                Edit Rak
-            </a>
         </div>
 
         {{-- Card Body --}}

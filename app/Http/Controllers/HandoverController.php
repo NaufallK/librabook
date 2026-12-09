@@ -102,7 +102,8 @@ class HandoverController extends Controller
             return back()->with('error', $e->getMessage());
         }
 
-        return redirect()->route('handovers.index')
+        return redirect()
+            ->route('handovers.index')
             ->with('success', 'Serah terima buku berhasil dicatat.');
     }
 }
