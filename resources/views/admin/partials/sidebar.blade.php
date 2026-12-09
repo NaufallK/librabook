@@ -36,11 +36,10 @@
     <nav class="nav flex-column p-3 gap-1"
          aria-label="Menu Navigasi">
 
-        {{-- Dashboard: tersedia untuk semua role --}}
+        {{-- Dashboard --}}
         <a href="{{ route('dashboard') }}"
            class="nav-link admin-nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}"
            title="Dashboard">
-
             <i class="bi bi-grid-1x2-fill"></i>
             <span class="sidebar-label">Dashboard</span>
         </a>
@@ -52,7 +51,6 @@
             <a href="{{ route('books.index') }}"
                class="nav-link admin-nav-link {{ request()->routeIs('books.*') ? 'active' : '' }}"
                title="Katalog Buku">
-
                 <i class="bi bi-book-half"></i>
                 <span class="sidebar-label">Katalog Buku</span>
             </a>
@@ -60,7 +58,6 @@
             <a href="{{ route('categories.index') }}"
                class="nav-link admin-nav-link {{ request()->routeIs('categories.*') ? 'active' : '' }}"
                title="Kategori Buku">
-
                 <i class="bi bi-tags-fill"></i>
                 <span class="sidebar-label">Kategori Buku</span>
             </a>
@@ -68,7 +65,6 @@
             <a href="{{ route('shelves.index') }}"
                class="nav-link admin-nav-link {{ request()->routeIs('shelves.*') ? 'active' : '' }}"
                title="Rak Buku">
-
                 <i class="bi bi-bookshelf"></i>
                 <span class="sidebar-label">Rak Buku</span>
             </a>
@@ -76,7 +72,6 @@
             <a href="{{ route('loans.index') }}"
                class="nav-link admin-nav-link {{ request()->routeIs('loans.*') ? 'active' : '' }}"
                title="Peminjaman">
-
                 <i class="bi bi-journal-arrow-up"></i>
                 <span class="sidebar-label">Peminjaman</span>
             </a>
@@ -84,9 +79,16 @@
             <a href="{{ route('handovers.index') }}"
                class="nav-link admin-nav-link {{ request()->routeIs('handovers.*') ? 'active' : '' }}"
                title="Serah Terima Buku">
-
                 <i class="bi bi-journal-arrow-down"></i>
                 <span class="sidebar-label">Serah Terima Buku</span>
+            </a>
+
+            {{-- PENGEMBALIAN BUKU --}}
+            <a href="{{ route('returns.index') }}"
+               class="nav-link admin-nav-link {{ request()->routeIs('returns.*') ? 'active' : '' }}"
+               title="Pengembalian Buku">
+                <i class="bi bi-arrow-counterclockwise"></i>
+                <span class="sidebar-label">Pengembalian Buku</span>
             </a>
 
         @else
@@ -96,7 +98,6 @@
             <a href="{{ route('loans.index') }}"
                class="nav-link admin-nav-link {{ request()->routeIs('loans.index') ? 'active' : '' }}"
                title="Peminjaman Saya">
-
                 <i class="bi bi-journal-text"></i>
                 <span class="sidebar-label">Peminjaman Saya</span>
             </a>
@@ -104,7 +105,6 @@
             <a href="{{ route('loans.create') }}"
                class="nav-link admin-nav-link {{ request()->routeIs('loans.create') ? 'active' : '' }}"
                title="Ajukan Peminjaman">
-
                 <i class="bi bi-plus-circle"></i>
                 <span class="sidebar-label">Ajukan Peminjaman</span>
             </a>

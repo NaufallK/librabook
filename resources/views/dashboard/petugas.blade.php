@@ -71,7 +71,8 @@
 
                 <p class="text-white mb-0" style="opacity: .8;">
                     Anda login sebagai Petugas Perpustakaan.
-                    Kelola layanan dan informasi perpustakaan melalui dashboard ini.
+                    Kelola koleksi buku, peminjaman, serah terima,
+                    dan pengembalian melalui dashboard ini.
                 </p>
             </div>
 
@@ -88,25 +89,22 @@
 {{-- Menu Utama --}}
 <div class="mb-3">
     <h5 class="fw-bold mb-1" style="color: #102E68;">Menu Utama</h5>
-    <p class="text-muted small mb-0">Akses fitur pengelolaan perpustakaan.</p>
+    <p class="text-muted small mb-0">
+        Akses seluruh fitur pengelolaan perpustakaan.
+    </p>
 </div>
 
 <div class="row g-4">
 
     {{-- Katalog Buku --}}
-    <div class="col-md-6 col-xl-3">
+    <div class="col-md-6 col-xl-4">
         <div class="card dashboard-menu shadow-sm h-100">
             <div class="card-body p-4 d-flex flex-column">
-                <div class="dashboard-icon mb-3"
-                     style="background: #EAF2FF;">
-                    <i class="bi bi-journal-bookmark-fill fs-3"
-                       style="color: #1760B5;"></i>
+                <div class="dashboard-icon mb-3" style="background: #EAF2FF;">
+                    <i class="bi bi-journal-bookmark-fill fs-3" style="color: #1760B5;"></i>
                 </div>
 
-                <h6 class="fw-bold mb-2" style="color: #102E68;">
-                    Katalog Buku
-                </h6>
-
+                <h6 class="fw-bold mb-2" style="color: #102E68;">Katalog Buku</h6>
                 <p class="text-muted small mb-4">
                     Lihat dan kelola koleksi buku yang tersedia di perpustakaan.
                 </p>
@@ -115,8 +113,7 @@
                     <a href="{{ route('books.index') }}"
                        class="dashboard-link d-inline-flex align-items-center gap-2"
                        style="color: #1760B5;">
-                        Lihat Buku
-                        <i class="bi bi-arrow-right"></i>
+                        Lihat Buku <i class="bi bi-arrow-right"></i>
                     </a>
                 </div>
             </div>
@@ -124,18 +121,14 @@
     </div>
 
     {{-- Kategori Buku --}}
-    <div class="col-md-6 col-xl-3">
+    <div class="col-md-6 col-xl-4">
         <div class="card dashboard-menu shadow-sm h-100">
             <div class="card-body p-4 d-flex flex-column">
-                <div class="dashboard-icon mb-3"
-                     style="background: #E9F7EF;">
+                <div class="dashboard-icon mb-3" style="background: #E9F7EF;">
                     <i class="bi bi-tags-fill fs-3 text-success"></i>
                 </div>
 
-                <h6 class="fw-bold mb-2" style="color: #102E68;">
-                    Kategori Buku
-                </h6>
-
+                <h6 class="fw-bold mb-2" style="color: #102E68;">Kategori Buku</h6>
                 <p class="text-muted small mb-4">
                     Kelola pengelompokan kategori koleksi buku perpustakaan.
                 </p>
@@ -143,8 +136,7 @@
                 <div class="mt-auto">
                     <a href="{{ route('categories.index') }}"
                        class="dashboard-link d-inline-flex align-items-center gap-2 text-success">
-                        Lihat Kategori
-                        <i class="bi bi-arrow-right"></i>
+                        Lihat Kategori <i class="bi bi-arrow-right"></i>
                     </a>
                 </div>
             </div>
@@ -152,19 +144,14 @@
     </div>
 
     {{-- Rak Buku --}}
-    <div class="col-md-6 col-xl-3">
+    <div class="col-md-6 col-xl-4">
         <div class="card dashboard-menu shadow-sm h-100">
             <div class="card-body p-4 d-flex flex-column">
-                <div class="dashboard-icon mb-3"
-                     style="background: #FFF5E5;">
-                    <i class="bi bi-bookshelf fs-3"
-                       style="color: #D99118;"></i>
+                <div class="dashboard-icon mb-3" style="background: #FFF5E5;">
+                    <i class="bi bi-bookshelf fs-3" style="color: #D99118;"></i>
                 </div>
 
-                <h6 class="fw-bold mb-2" style="color: #102E68;">
-                    Rak Buku
-                </h6>
-
+                <h6 class="fw-bold mb-2" style="color: #102E68;">Rak Buku</h6>
                 <p class="text-muted small mb-4">
                     Lihat dan atur lokasi penyimpanan koleksi buku.
                 </p>
@@ -173,8 +160,7 @@
                     <a href="{{ route('shelves.index') }}"
                        class="dashboard-link d-inline-flex align-items-center gap-2"
                        style="color: #C18412;">
-                        Lihat Rak
-                        <i class="bi bi-arrow-right"></i>
+                        Lihat Rak <i class="bi bi-arrow-right"></i>
                     </a>
                 </div>
             </div>
@@ -182,39 +168,79 @@
     </div>
 
     {{-- Peminjaman --}}
-    <div class="col-md-6 col-xl-3">
+    <div class="col-md-6 col-xl-4">
         <div class="card dashboard-menu shadow-sm h-100">
             <div class="card-body p-4 d-flex flex-column">
-                <div class="dashboard-icon mb-3"
-                     style="background: #E7F5FA;">
+                <div class="dashboard-icon mb-3" style="background: #E7F5FA;">
                     <i class="bi bi-journal-arrow-up fs-3 text-info"></i>
                 </div>
 
-                <h6 class="fw-bold mb-2" style="color: #102E68;">
-                    Peminjaman
-                </h6>
-
+                <h6 class="fw-bold mb-2" style="color: #102E68;">Peminjaman</h6>
                 <p class="text-muted small mb-4">
                     Pantau dan kelola transaksi peminjaman buku anggota.
                 </p>
 
+                <div class="mt-auto d-flex flex-column align-items-start gap-2">
+                    <a href="{{ route('loans.index') }}"
+                       class="dashboard-link d-inline-flex align-items-center gap-2 text-info">
+                        Lihat Peminjaman
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                    <a href="{{ route('loans.approvals') }}"
+                       class="dashboard-link d-inline-flex align-items-center gap-2"
+                       style="color: #1760B5;">
+                        <i class="bi bi-clipboard-check"></i>
+                        Persetujuan Pengajuan
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {{-- Serah Terima Buku --}}
+    <div class="col-md-6 col-xl-4">
+        <div class="card dashboard-menu shadow-sm h-100">
+            <div class="card-body p-4 d-flex flex-column">
+                <div class="dashboard-icon mb-3" style="background: #F1ECFF;">
+                    <i class="bi bi-journal-arrow-down fs-3" style="color: #7652C8;"></i>
+                </div>
+
+                <h6 class="fw-bold mb-2" style="color: #102E68;">Serah Terima Buku</h6>
+                <p class="text-muted small mb-4">
+                    Kelola proses penyerahan buku kepada anggota.
+                </p>
+
                 <div class="mt-auto">
-                    <div class="mt-auto d-flex flex-column align-items-start gap-2">
-                        <a href="{{ route('loans.index') }}"
-                        class="dashboard-link d-inline-flex align-items-center gap-2 text-info">
-                            Lihat Peminjaman
-                            <i class="bi bi-arrow-right"></i>
-                        </a>
+                    <a href="{{ route('handovers.index') }}"
+                       class="dashboard-link d-inline-flex align-items-center gap-2"
+                       style="color: #7652C8;">
+                        Lihat Serah Terima <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
 
-                        <a href="{{ route('loans.approvals') }}"
-                        class="dashboard-link d-inline-flex align-items-center gap-2"
-                        style="color: #1760B5;">
-                            <i class="bi bi-clipboard-check"></i>
-                            Persetujuan Pengajuan
-                            <i class="bi bi-arrow-right"></i>
-                        </a>
+    {{-- Pengembalian Buku --}}
+    <div class="col-md-6 col-xl-4">
+        <div class="card dashboard-menu shadow-sm h-100">
+            <div class="card-body p-4 d-flex flex-column">
+                <div class="dashboard-icon mb-3" style="background: #E6F7F1;">
+                    <i class="bi bi-arrow-counterclockwise fs-3 text-success"></i>
+                </div>
 
-                    </div>
+                <h6 class="fw-bold mb-2" style="color: #102E68;">Pengembalian Buku</h6>
+                <p class="text-muted small mb-4">
+                    Proses pengembalian buku dan pantau riwayat pengembalian anggota.
+                </p>
+
+                <div class="mt-auto">
+                    <a href="{{ route('returns.index') }}"
+                       class="dashboard-link d-inline-flex align-items-center gap-2 text-success">
+                        Lihat Pengembalian <i class="bi bi-arrow-right"></i>
+                    </a>
                 </div>
             </div>
         </div>

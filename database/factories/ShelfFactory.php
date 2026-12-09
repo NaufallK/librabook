@@ -11,6 +11,12 @@ class ShelfFactory extends Factory
         return [
             'code' => strtoupper(fake()->unique()->bothify('RAK-##?')),
             'name' => 'Rak ' . fake()->word(),
+            'location' => fake()->randomElement([
+                'Lantai 1 - A',
+                'Lantai 2 - B',
+            ]),
+            'capacity' => fake()->numberBetween(10, 50),
+            'status' => true,
         ];
     }
 }

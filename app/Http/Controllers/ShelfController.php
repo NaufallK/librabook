@@ -11,20 +11,27 @@ class ShelfController extends Controller
     // Menampilkan daftar rak
     public function index(Request $request)
     {
-        $query = Shelf::query();
+        $search = $request->input('search');
+
+        $query = Shelf::query()
+            ->withCount('books');
 
         if ($request->filled('search')) {
-            $search = $request->search;
-
             $query->where(function ($q) use ($search) {
-                $q->where('code', 'like', "%{$search}%")
-                  ->orWhere('location', 'like', "%{$search}%");
+                $q->where('code', 'ilike', "%{$search}%")
+                    ->orWhere('location', 'ilike', "%{$search}%");
             });
         }
 
-        $shelves = $query->latest()->paginate(10)->withQueryString();
+        $shelves = $query
+            ->orderBy('code', 'asc')
+            ->paginate(10)
+            ->withQueryString();
 
-        return view('admin.shelves.index', compact('shelves'));
+        return view('admin.shelves.index', compact(
+            'shelves',
+            'search'
+        ));
     }
 
     // Menampilkan form tambah rak
@@ -52,6 +59,8 @@ class ShelfController extends Controller
     // Menampilkan detail rak
     public function show(Shelf $shelf)
     {
+        $shelf->load('books');
+
         return view('admin.shelves.show', compact('shelf'));
     }
 

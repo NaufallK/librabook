@@ -7,6 +7,7 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HandoverController;
 use App\Http\Controllers\LoanController;
+use App\Http\Controllers\ReturnController;
 use App\Http\Controllers\ShelfController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -43,14 +44,31 @@ Route::middleware('auth')->group(function () {
         Route::resource('books', BookController::class);
         Route::resource('shelves', ShelfController::class);
 
-        Route::get('/handovers', [HandoverController::class, 'index'])->name('handovers.index');
-        Route::post('/handovers/{loan}', [HandoverController::class, 'store'])->name('handovers.store');
-    
+        // Serah Terima Buku
+        Route::get('/handovers', [HandoverController::class, 'index'])
+            ->name('handovers.index');
+
+        Route::post('/handovers/{loan}', [HandoverController::class, 'store'])
+            ->name('handovers.store');
+
+        // Persetujuan Pengajuan Peminjaman
         Route::get('/loan-approvals', [LoanController::class, 'approvalIndex'])
             ->name('loans.approvals');
+
         Route::patch('/loan-approvals/{loan}/approve', [LoanController::class, 'approve'])
             ->name('loans.approve');
+
         Route::patch('/loan-approvals/{loan}/reject', [LoanController::class, 'reject'])
             ->name('loans.reject');
+
+        // Pengembalian Buku
+        Route::get('/returns', [ReturnController::class, 'index'])
+            ->name('returns.index');
+
+        Route::get('/returns/{loan}', [ReturnController::class, 'show'])
+            ->name('returns.show');
+
+        Route::post('/returns/{loan}', [ReturnController::class, 'store'])
+            ->name('returns.store');
     });
 });
