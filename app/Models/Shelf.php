@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use App\Models\Book;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Shelf extends Model
 {
+    use HasFactory;
+
     protected $fillable = [
         'code',
         'location',
@@ -19,7 +22,7 @@ class Shelf extends Model
         'capacity' => 'integer',
     ];
 
-    public function books()
+    public function books(): HasMany
     {
         return $this->hasMany(Book::class);
     }
